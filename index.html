@@ -1,0 +1,2096 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منصة ألعاب الإسباني التفاعلية — A1.1</title>
+    <style>
+      :root {
+        --bg: #16070a;
+        --bg-2: #2a0b10;
+        --card: rgba(74, 14, 22, 0.78);
+        --card-border: rgba(241, 191, 0, 0.22);
+        --gold: #f1bf00;
+        --gold-soft: rgba(241, 191, 0, 0.16);
+        --text: #fff8dc;
+        --muted: #dfc98a;
+        --green: #b89b16;
+        --red: #aa151b;
+        --blue: #d4a900;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Segoe UI",
+          Tahoma,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background:
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(241, 191, 0, 0.16),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 85% 80%,
+            rgba(170, 21, 27, 0.22),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 50% 0,
+            rgba(220, 38, 38, 0.1),
+            transparent 28%
+          ),
+          linear-gradient(160deg, var(--bg), var(--bg-2));
+        color: var(--text);
+        min-height: 100vh;
+        padding: 18px;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      header {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-top: 4px solid var(--gold);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 16px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .spanish-flag {
+        position: relative;
+        width: 54px;
+        height: 36px;
+        flex: 0 0 54px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        display: inline-block;
+      }
+
+      .spanish-flag img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 22px;
+        color: var(--gold);
+      }
+      .brand p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .top-widgets {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .team-box,
+      .timer-box {
+        background: rgba(62, 8, 14, 0.72);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .team-score {
+        font-size: 18px;
+        font-weight: 800;
+        min-width: 24px;
+        text-align: center;
+        color: var(--gold);
+      }
+
+      .mini-btn {
+        background: #5a1018;
+        color: var(--text);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        padding: 4px 9px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .mini-btn:hover {
+        background: #7a1720;
+      }
+
+      #timerDisplay {
+        font-size: 19px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--blue);
+        min-width: 44px;
+        text-align: center;
+      }
+      #timerDisplay.danger {
+        color: var(--red);
+      }
+
+      nav.tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tab-btn {
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition: 0.2s;
+      }
+      .tab-btn:hover {
+        border-color: rgba(241, 191, 0, 0.55);
+      }
+      .tab-btn.active {
+        background: var(--gold);
+        color: #2a0b10;
+        border-color: var(--gold);
+      }
+
+      .panel {
+        display: none;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 22px;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 16px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: #2a0b10;
+      }
+      .btn-green {
+        background: var(--green);
+        color: #2a0b10;
+      }
+      .btn-slate {
+        background: #5a1018;
+        color: var(--text);
+      }
+      .btn-blue {
+        background: var(--blue);
+        color: #2a0b10;
+      }
+
+      .ltr {
+        direction: ltr;
+        text-align: left;
+        unicode-bidi: isolate;
+      }
+
+      /* Wheel */
+      .wheel-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        align-items: center;
+      }
+      .wheel-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .pointer {
+        width: 0;
+        height: 0;
+        border-left: 14px solid transparent;
+        border-right: 14px solid transparent;
+        border-top: 26px solid var(--gold);
+        margin-bottom: -10px;
+        z-index: 2;
+      }
+      canvas#wheel {
+        border-radius: 50%;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+        max-width: 100%;
+      }
+      .info-card {
+        background: rgba(62, 8, 14, 0.68);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .badge {
+        align-self: flex-start;
+        background: var(--gold-soft);
+        color: var(--gold);
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .big-text {
+        font-size: 22px;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .box-reveal {
+        background: rgba(90, 16, 24, 0.82);
+        border-right: 4px solid var(--gold);
+        border-radius: 8px;
+        padding: 12px;
+        display: none;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Scramble */
+      .word-bank,
+      .answer-zone {
+        min-height: 60px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(62, 8, 14, 0.62);
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        direction: ltr;
+      }
+      .word-chip {
+        background: #5a1018;
+        color: var(--text);
+        border: 1px solid rgba(241, 191, 0, 0.45);
+        padding: 8px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .word-chip:hover {
+        background: var(--gold);
+        color: #2a0b10;
+      }
+
+      /* Reveal Tiles */
+      .scene-box {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        height: 260px;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid var(--gold);
+        background: linear-gradient(135deg, #8f1d25, #2a0b10);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+      }
+      .scene-emoji {
+        font-size: 76px;
+      }
+      .scene-grid {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+      .tile {
+        background: #5a1018;
+        border: 1px solid #7a1720;
+        color: var(--gold);
+        font-size: 20px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+      .tile.open {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Error Hunt */
+      .error-words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        direction: ltr;
+        margin: 14px 0;
+      }
+      .err-word {
+        background: #5a1018;
+        border: 1px solid var(--card-border);
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--text);
+      }
+      .err-word.wrong-hit {
+        background: var(--red);
+        color: #fff;
+      }
+      .err-word.safe-hit {
+        background: #7a1720;
+        opacity: 0.65;
+      }
+
+      /* Options Grid */
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .opt-btn {
+        background: #5a1018;
+        color: var(--text);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .opt-btn.correct {
+        background: var(--green);
+        color: #2a0b10;
+        border-color: var(--green);
+      }
+      .opt-btn.incorrect {
+        background: var(--red);
+        color: #fff;
+        border-color: var(--red);
+      }
+
+      /* Fill blanks */
+      .dialogue-line {
+        background: rgba(62, 8, 14, 0.68);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        font-size: 17px;
+        direction: ltr;
+        text-align: left;
+      }
+      select.blank-select.ok {
+        border-color: var(--green);
+        color: #f1bf00;
+      }
+      select.blank-select.bad {
+        border-color: var(--red);
+        color: #ff9e9e;
+      }
+      .opt-btn:disabled {
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      select.blank-select {
+        background: #5a1018;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0 4px;
+      }
+
+      .feedback {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        display: none;
+      }
+      .feedback.ok {
+        display: block;
+        background: rgba(241, 191, 0, 0.18);
+        color: #f1bf00;
+      }
+      .feedback.bad {
+        display: block;
+        background: rgba(170, 21, 27, 0.25);
+        color: #ff9e9e;
+      }
+
+      .site-footer {
+        padding: 14px 18px;
+        text-align: center;
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        background: var(--card);
+        backdrop-filter: blur(12px);
+      }
+
+      .site-footer a {
+        display: inline-block;
+        margin-top: 8px;
+        color: var(--gold);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="brand-title">
+            <span
+              class="spanish-flag"
+              role="img"
+              aria-label="علم إسبانيا"
+            >
+              <img src="assets/spain-flag.webp" alt="علم إسبانيا" />
+            </span>
+            <h1>ألعاب الإسباني — A1.1</h1>
+          </div>
+          <p>profesora : Rokaya</p>
+        </div>
+
+        <div class="top-widgets">
+          <div class="team-box">
+            <span>فريق A</span>
+            <button class="mini-btn" onclick="updateScore('A', 1)">+</button>
+            <span class="team-score" id="scoreA">0</span>
+            <button class="mini-btn" onclick="updateScore('A', -1)">-</button>
+          </div>
+          <div class="team-box">
+            <span>فريق B</span>
+            <button class="mini-btn" onclick="updateScore('B', 1)">+</button>
+            <span class="team-score" id="scoreB">0</span>
+            <button class="mini-btn" onclick="updateScore('B', -1)">-</button>
+          </div>
+          <div class="timer-box">
+            <span id="timerDisplay">30s</span>
+            <button class="mini-btn" onclick="startTimer()">▶</button>
+            <button class="mini-btn" onclick="resetTimer()">↺</button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        class="team-box"
+        style="flex-wrap: wrap; justify-content: space-between"
+      >
+        <strong id="turnText">🎯 ضيف أسماء الطلاب من تاب «الطلاب»</strong>
+        <button class="btn btn-gold" onclick="pickTurn()">اختار الدور</button>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="showTab('wheelPanel', this)">
+          🎡 عجلة الحظ
+        </button>
+        <button class="tab-btn" onclick="showTab('scramblePanel', this)">
+          🧩 رتّب الجملة
+        </button>
+        <button class="tab-btn" onclick="showTab('revealPanel', this)">
+          🖼️ كشف الصورة
+        </button>
+        <button class="tab-btn" onclick="showTab('listenPanel', this)">
+          🎧 تحدي الصوت
+        </button>
+        <button class="tab-btn" onclick="showTab('errorPanel', this)">
+          🚨 صحّح الغلط
+        </button>
+        <button class="tab-btn" onclick="showTab('fillPanel', this)">
+          ✍️ كمّل الناقص
+        </button>
+        <button class="tab-btn" onclick="showTab('examPanel', this)">
+          📝 امتحان سريع
+        </button>
+        <button class="tab-btn" onclick="showTab('teamsPanel', this)">
+          👥 الطلاب
+        </button>
+        <button class="tab-btn" onclick="showTab('tabuPanel', this)">
+          🤐 تابو
+        </button>
+        <button class="tab-btn" onclick="showTab('memoPanel', this)">
+          🧠 الميموري
+        </button>
+        <button class="tab-btn" onclick="showTab('whoPanel', this)">
+          🕵️ مين أنا؟
+        </button>
+        <button class="tab-btn" onclick="showTab('aucPanel', this)">
+          💰 المزاد
+        </button>
+        <button class="tab-btn" onclick="showTab('rolePanel', this)">
+          🎭 التمثيل
+        </button>
+      </nav>
+
+      <!-- 1. WHEEL -->
+      <section id="wheelPanel" class="panel active">
+        <div class="wheel-grid">
+          <div class="wheel-wrap">
+            <div class="pointer"></div>
+            <canvas id="wheel" width="330" height="330"></canvas>
+            <div class="actions">
+              <button class="btn btn-gold" onclick="spinWheel()">
+                لفّ العجلة
+              </button>
+              <button class="btn btn-slate" onclick="resetWheelItems()">
+                إعادة الكلمات
+              </button>
+            </div>
+            <label
+              style="font-size: 13px; color: var(--muted); cursor: pointer"
+            >
+              <input type="checkbox" id="removeUsed" checked /> استبعاد الكلمة
+              بعد ما تتلعب
+            </label>
+          </div>
+
+          <div class="info-card">
+            <span class="badge" id="wBadge">الكلمة: —</span>
+            <p class="big-text" id="wArabic">
+              اضغط «لفّ العجلة» لاختيار كلمة من منهج A1.1 وبدء الترجمة مع
+              الشباب.
+            </p>
+            <div class="box-reveal ltr" id="wHint"></div>
+            <div class="box-reveal ltr" id="wAnswer"></div>
+            <div class="actions">
+              <button
+                class="btn btn-slate"
+                id="wHintBtn"
+                onclick="toggleEl('wHint')"
+                disabled
+              >
+                تلميح
+              </button>
+              <button
+                class="btn btn-green"
+                id="wAnsBtn"
+                onclick="toggleEl('wAnswer')"
+                disabled
+              >
+                إظهار الترجمة
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SCRAMBLE -->
+      <section id="scramblePanel" class="panel">
+        <span class="badge">رتّب الكلمات لتكوين جملة صحيحة</span>
+        <p class="big-text" id="scArabic" style="margin: 12px 0"></p>
+        <div class="answer-zone" id="scAnswer"></div>
+        <div class="word-bank" id="scBank" style="margin-top: 12px"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-green" onclick="checkScramble()">تحقق</button>
+          <button class="btn btn-slate" onclick="resetScrambleCurrent()">
+            إعادة الترتيب
+          </button>
+          <button class="btn btn-gold" onclick="nextScramble()">
+            الجملة التالية
+          </button>
+        </div>
+        <div class="feedback" id="scFeedback"></div>
+      </section>
+
+      <!-- 3. REVEAL -->
+      <section id="revealPanel" class="panel">
+        <div style="text-align: center">
+          <span class="badge" id="revBadge">مشهد من المنهج</span>
+          <div class="scene-box" style="margin-top: 14px">
+            <div>
+              <div class="scene-emoji" id="revEmoji">🍕</div>
+            </div>
+            <div class="scene-grid" id="revGrid"></div>
+          </div>
+          <p class="big-text" id="revQuestion" style="margin: 14px 0 8px"></p>
+          <div
+            class="box-reveal ltr"
+            id="revAnswer"
+            style="max-width: 460px; margin: 0 auto"
+          ></div>
+          <div
+            class="actions"
+            style="justify-content: center; margin-top: 14px"
+          >
+            <button class="btn btn-slate" onclick="showRevealSentence()">
+              اعرض الجملة بالعربي
+            </button>
+            <button class="btn btn-blue" onclick="revealAllTiles()">
+              كشف الكل
+            </button>
+            <button
+              class="btn btn-green"
+              id="revAnsBtn"
+              onclick="toggleEl('revAnswer')"
+              disabled
+            >
+              إظهار الجملة الإسبانية
+            </button>
+            <button class="btn btn-gold" onclick="nextReveal()">
+              مشهد آخر
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LISTEN -->
+      <section id="listenPanel" class="panel">
+        <span class="badge">تحدي الاستماع والنطق (Web Speech API)</span>
+        <p style="color: var(--muted)">
+          اضغط «اسمع الجملة» ثم اطلب من الفريق اختيار الجملة الصحيحة:
+        </p>
+        <div class="actions">
+          <button class="btn btn-gold" onclick="speakCurrent(1)">
+            🔊 اسمع الجملة
+          </button>
+          <button class="btn btn-slate" onclick="speakCurrent(0.65)">
+            🐢 اسمع ببطء
+          </button>
+          <button class="btn btn-blue" onclick="nextListen()">سؤال جديد</button>
+        </div>
+        <div class="options-grid" id="listenOptions"></div>
+        <div class="feedback" id="listenFeedback"></div>
+      </section>
+
+      <!-- 5. ERROR HUNT -->
+      <section id="errorPanel" class="panel">
+        <span class="badge">اضغط مباشرة على الكلمة الخطأ في الجملة</span>
+        <p style="color: var(--muted); margin-bottom: 4px">
+          ابحث عن الغلطة الكلاسيكية في A1.1:
+        </p>
+        <div class="error-words" id="errWords"></div>
+        <div class="feedback" id="errFeedback"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="nextError()">جملة جديدة</button>
+        </div>
+      </section>
+
+      <!-- 6. FILL BLANKS -->
+      <section id="fillPanel" class="panel">
+        <span class="badge">كمّل الفراغات في الحوار</span>
+        <div id="fillContainer" style="margin-top: 14px"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-green" onclick="checkFill()">
+            تحقق من الإجابات
+          </button>
+          <button class="btn btn-gold" onclick="resetFill()">
+            إعادة تعيين
+          </button>
+          <button class="btn btn-blue" onclick="nextFill()">5 جمل جديدة</button>
+        </div>
+        <div class="feedback" id="fillFeedback"></div>
+      </section>
+
+      <!-- 7. QUICK EXAM -->
+      <section id="examPanel" class="panel">
+        <span class="badge" id="exCounter">سؤال 1</span>
+        <p class="big-text ltr" id="exQuestion" style="margin: 14px 0 8px"></p>
+        <div class="options-grid" id="exOptions"></div>
+        <div class="feedback" id="exFeedback"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="nextExam()">
+            السؤال التالي
+          </button>
+        </div>
+      </section>
+      <section id="teamsPanel" class="panel">
+        <span class="badge">اكتب اسم كل طالب في سطر</span
+        ><textarea
+          id="names"
+          rows="8"
+          style="
+            width: 100%;
+            margin-top: 12px;
+            background: #5a1018;
+            color: #fff8dc;
+            border-radius: 10px;
+            padding: 10px;
+            font: inherit;
+          "
+        ></textarea>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="splitTeams()">
+            قسّم على الفريقين
+          </button>
+        </div>
+        <div class="options-grid">
+          <div class="info-card" id="listA"></div>
+          <div class="info-card" id="listB"></div>
+        </div>
+      </section>
+      <section id="tabuPanel" class="panel">
+        <span class="badge">اوصف الكلمة من غير الكلمات الممنوعة</span>
+        <div
+          class="info-card"
+          id="tabuCard"
+          style="margin-top: 12px; text-align: center"
+        ></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-blue" onclick="showTabu()">
+            اظهر الكارت وابدأ 60 ثانية</button
+          ><button class="btn btn-green" onclick="winTabu('A')">
+            نقطة لـ A</button
+          ><button class="btn btn-green" onclick="winTabu('B')">
+            نقطة لـ B</button
+          ><button class="btn btn-gold" onclick="nextTabu()">كارت جديد</button>
+        </div>
+      </section>
+      <section id="memoPanel" class="panel">
+        <span class="badge">طابق العربي مع الإسباني</span>
+        <p id="memoTurn" class="big-text"></p>
+        <div class="options-grid" id="memoGrid"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="newMemo()">جولة جديدة</button>
+        </div>
+      </section>
+      <section id="whoPanel" class="panel">
+        <span class="badge">جاوب بدري تاخد نقط أكتر</span>
+        <p id="whoPts" class="big-text"></p>
+        <div id="whoClues"></div>
+        <p class="big-text ltr" id="whoAns"></p>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-blue" onclick="moreClue()">تلميح كمان</button
+          ><button class="btn btn-green" onclick="winWho('A')">
+            صح: فريق A</button
+          ><button class="btn btn-green" onclick="winWho('B')">
+            صح: فريق B</button
+          ><button class="btn btn-slate" onclick="showWho()">
+            اظهر الإجابة</button
+          ><button class="btn btn-gold" onclick="nextWho()">لغز جديد</button>
+        </div>
+      </section>
+      <section id="aucPanel" class="panel">
+        <span class="badge">زايدوا على الجملة لو شايفينها صح</span>
+        <p id="wallets" class="big-text"></p>
+        <p class="big-text ltr" id="aucText"></p>
+        <label
+          >المزايدة:
+          <input
+            id="bid"
+            type="number"
+            min="5"
+            step="5"
+            value="10"
+            style="width: 90px"
+        /></label>
+        <div class="feedback" id="aucFb"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-blue" onclick="buy('A')">فريق A اشتراها</button
+          ><button class="btn btn-blue" onclick="buy('B')">
+            فريق B اشتراها</button
+          ><button class="btn btn-gold" onclick="nextAuc()">جملة جديدة</button
+          ><button class="btn btn-slate" onclick="resetAuc()">رصيد جديد</button>
+        </div>
+      </section>
+      <section id="rolePanel" class="panel">
+        <span class="badge">مثّلوا الموقف واستخدموا الكلمات</span>
+        <p class="big-text" id="roleText"></p>
+        <p class="big-text ltr" id="roleWords" style="color: var(--gold)"></p>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-blue" onclick="minute()">ابدأ 60 ثانية</button
+          ><button class="btn btn-gold" onclick="nextRole()">موقف جديد</button>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <h4 style="margin: 0">© 2026 Ebraam Emad All rights reserved</h4>
+        <a
+          href="https://ebraam1-4.github.io/My-portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Click here to view other projects</a
+        >
+      </footer>
+    </div>
+
+    <script>
+      // ---------- Shared: Tabs, Scores, Timer ----------
+      // خلط عادل (Fisher-Yates)
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function showTab(id, btn) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        btn.classList.add("active");
+      }
+
+      const scores = { A: 0, B: 0 };
+      try {
+        const saved = JSON.parse(localStorage.getItem("esScores"));
+        if (saved) Object.assign(scores, saved);
+      } catch (e) {}
+      ["A", "B"].forEach(
+        (t) => (document.getElementById("score" + t).textContent = scores[t]),
+      );
+      function updateScore(team, delta) {
+        scores[team] = Math.max(0, scores[team] + delta);
+        document.getElementById("score" + team).textContent = scores[team];
+        try {
+          localStorage.setItem("esScores", JSON.stringify(scores));
+        } catch (e) {}
+      }
+
+      let timeLeft = 30,
+        timerId = null;
+      function renderTimer() {
+        const el = document.getElementById("timerDisplay");
+        el.textContent = timeLeft + "s";
+        el.classList.toggle("danger", timeLeft <= 7);
+      }
+      let audioCtx = null;
+      function beep() {
+        if (!audioCtx) return;
+        const o = audioCtx.createOscillator();
+        o.frequency.value = 880;
+        o.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + 0.6);
+      }
+      function startTimer() {
+        if (timerId) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !audioCtx) audioCtx = new AC();
+        if (timeLeft === 0) {
+          timeLeft = 30;
+          renderTimer();
+        }
+        timerId = setInterval(() => {
+          timeLeft--;
+          renderTimer();
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            beep();
+          }
+        }, 1000);
+      }
+      function resetTimer() {
+        clearInterval(timerId);
+        timerId = null;
+        timeLeft = 30;
+        renderTimer();
+      }
+
+      function toggleEl(id) {
+        const el = document.getElementById(id);
+        el.style.display = el.style.display === "block" ? "none" : "block";
+      }
+
+      // ---------- 1. Wheel ----------
+      const baseWheelItems = [
+        ["ser", "أنا طالب وهو مدرس.", "Soy estudiante y él es profesor."],
+        ["ser", "إحنا مصريين.", "Somos egipcios."],
+        ["ser", "النهارده يوم الاتنين.", "Hoy es lunes."],
+        ["ser", "صاحبي طويل ولطيف.", "Mi amigo es alto y simpático."],
+        ["estar", "أنا في البيت.", "Estoy en casa."],
+        ["estar", "إنت عامل إيه النهارده؟", "¿Cómo estás hoy?"],
+        ["estar", "المحطة فين؟", "¿Dónde está la estación?"],
+        ["estar", "هم تعبانين.", "Ellos están cansados."],
+        ["tener", "أنا عندي عشرين سنة.", "Tengo veinte años."],
+        ["tener", "عندك إخوات؟", "¿Tienes hermanos?"],
+        ["tener", "إحنا عطشانين.", "Tenemos sed."],
+        ["tener", "هي عندها قطة سودا.", "Ella tiene un gato negro."],
+        ["llamarse", "أنا اسمي مينا.", "Me llamo Mina."],
+        ["llamarse", "هي اسمها إيه؟", "¿Cómo se llama ella?"],
+        ["hay", "فيه كنيسة قريبة من هنا.", "Hay una iglesia cerca de aquí."],
+        ["hay", "مفيش لبن في التلاجة.", "No hay leche en la nevera."],
+        ["hay", "فيه كام طالب؟", "¿Cuántos estudiantes hay?"],
+        ["comida", "أنا بحب الرز بالفراخ.", "Me gusta el arroz con pollo."],
+        ["comida", "هي بتشرب عصير برتقال.", "Ella bebe zumo de naranja."],
+        ["comida", "إحنا بناكل عيش وجبنة.", "Comemos pan y queso."],
+        ["comida", "عايز ميه من فضلك.", "Quiero agua, por favor."],
+        ["para/por", "الهدية دي ليك.", "Este regalo es para ti."],
+        ["para/por", "بذاكر بالليل.", "Estudio por la noche."],
+        ["para/por", "شكرًا على المساعدة.", "Gracias por la ayuda."],
+        ["muy/mucho", "الأكل لذيذ أوي.", "La comida está muy rica."],
+        ["muy/mucho", "أنا بشتغل كتير.", "Trabajo mucho."],
+        [
+          "المقارنة",
+          "القاهرة أكبر من الأقصر.",
+          "El Cairo es más grande que Luxor.",
+        ],
+        [
+          "الأفعال",
+          "أنا بتكلم عربي وشوية إسباني.",
+          "Hablo árabe y un poco de español.",
+        ],
+        ["الأفعال", "إنت ساكن فين؟", "¿Dónde vives?"],
+        ["الأفعال", "هو بيقرا كتاب.", "Él lee un libro."],
+      ].map(([word, ar, es]) => ({
+        word,
+        ar,
+        es,
+        hint: es.split(" ").slice(0, 2).join(" ") + " …",
+      }));
+      let wheelDeck = shuffle(baseWheelItems);
+      let wheelItems = wheelDeck.splice(0, 8);
+      const wheelColors = [
+        "#aa151b",
+        "#f1bf00",
+        "#7a1720",
+        "#d4a900",
+        "#8f1d25",
+        "#c39a00",
+        "#5a1018",
+        "#b89b16",
+      ];
+      const canvas = document.getElementById("wheel");
+      const ctx = canvas.getContext("2d");
+      let currentAngle = 0,
+        spinning = false,
+        pendingRemove = null;
+
+      function drawWheel() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2,
+          cy = canvas.height / 2,
+          r = cx - 8;
+        if (wheelItems.length === 0) {
+          ctx.fillStyle = "#5a1018";
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f1bf00";
+          ctx.font = "bold 18px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("انتهت الكلمات! اضغط إعادة", cx, cy);
+          return;
+        }
+        const slice = (Math.PI * 2) / wheelItems.length;
+        wheelItems.forEach((item, i) => {
+          const start = currentAngle + i * slice;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, start, start + slice);
+          ctx.fillStyle = wheelColors[i % wheelColors.length];
+          ctx.fill();
+          ctx.strokeStyle = "#16070a";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(start + slice / 2);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 14px sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(item.word, r - 14, 5);
+          ctx.restore();
+        });
+      }
+
+      function spinWheel() {
+        if (spinning) return;
+        if (pendingRemove !== null) {
+          wheelItems.splice(pendingRemove, 1, ...wheelDeck.splice(0, 1));
+          pendingRemove = null;
+          drawWheel();
+        }
+        if (wheelItems.length === 0) return;
+        spinning = true;
+        document.getElementById("wHint").style.display = "none";
+        document.getElementById("wAnswer").style.display = "none";
+
+        const startAngle = currentAngle;
+        const targetAngle =
+          currentAngle + (5 + Math.random() * 4) * Math.PI * 2;
+        const duration = 2200;
+        const startTime = performance.now();
+
+        function animate(now) {
+          const t = Math.min((now - startTime) / duration, 1);
+          currentAngle =
+            startAngle + (targetAngle - startAngle) * (1 - Math.pow(1 - t, 3));
+          drawWheel();
+          if (t < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            spinning = false;
+            const slice = (Math.PI * 2) / wheelItems.length;
+            const pointerAngle =
+              (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) %
+              (Math.PI * 2);
+            const idx = Math.floor(pointerAngle / slice) % wheelItems.length;
+            const item = wheelItems[idx];
+
+            document.getElementById("wBadge").textContent =
+              "الكلمة: " + item.word;
+            document.getElementById("wArabic").textContent = item.ar;
+            document.getElementById("wHint").textContent =
+              "تلميح: " + item.hint;
+            document.getElementById("wAnswer").textContent =
+              "الإسبانية: " + item.es;
+            document.getElementById("wHintBtn").disabled = false;
+            document.getElementById("wAnsBtn").disabled = false;
+
+            if (document.getElementById("removeUsed").checked)
+              pendingRemove = idx;
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function resetWheelItems() {
+        if (spinning) return;
+        wheelDeck = shuffle(baseWheelItems);
+        wheelItems = wheelDeck.splice(0, 8);
+        pendingRemove = null;
+        document.getElementById("wBadge").textContent = "الكلمة: —";
+        document.getElementById("wArabic").textContent =
+          "اضغط «لفّ العجلة» لاختيار كلمة جديدة.";
+        ["wHint", "wAnswer"].forEach(
+          (id) => (document.getElementById(id).style.display = "none"),
+        );
+        ["wHintBtn", "wAnsBtn"].forEach(
+          (id) => (document.getElementById(id).disabled = true),
+        );
+        drawWheel();
+      }
+      drawWheel();
+
+      // ---------- 2. Scramble ----------
+      const scrambles = shuffle([
+        ["أنا أسكن في القاهرة مع والديّ.", "Vivo en El Cairo con mis padres."],
+        ["في الفصل يوجد عشرون طالبًا.", "Hay veinte estudiantes en la clase."],
+        [
+          "أدرس الإسبانية لكي أسافر إلى إسبانيا.",
+          "Estudio español para viajar a España.",
+        ],
+        ["آنا هي الأطول في الفصل.", "Ana es la más alta de la clase."],
+        ["أنا عندي أخ وأخت.", "Tengo un hermano y una hermana."],
+        ["أمي تعمل في مستشفى.", "Mi madre trabaja en un hospital."],
+        ["هو طبيب من المكسيك.", "Él es un médico de México."],
+        ["نحن سعداء جدًا اليوم.", "Hoy estamos muy contentos."],
+        ["الكتاب على الترابيزة.", "El libro está en la mesa."],
+        ["ما اسمك وأين تسكن؟", "¿Cómo te llamas y dónde vives?"],
+        ["أنا بحب القهوة باللبن.", "Me gusta el café con leche."],
+        ["لا أحب الخضار.", "No me gustan las verduras."],
+        ["أصحابي يلعبون كرة القدم.", "Mis amigos juegan al fútbol."],
+        ["أستيقظ في الساعة السابعة.", "Me levanto a las siete."],
+        ["نذهب إلى الكنيسة يوم الأحد.", "Vamos a la iglesia el domingo."],
+        ["أختي أصغر مني.", "Mi hermana es menor que yo."],
+        ["عندي امتحان غدًا.", "Tengo un examen mañana."],
+        ["المطعم بجانب البنك.", "El restaurante está al lado del banco."],
+        ["نشرب الشاي في الصباح.", "Bebemos té por la mañana."],
+        ["هل تتكلم الإنجليزية جيدًا جدًا؟", "¿Hablas inglés muy bien?"],
+        ["أبي يقرأ الجريدة كل يوم.", "Mi padre lee el periódico cada día."],
+        ["الجو حار جدًا في الصيف.", "Hace mucho calor en verano."],
+        ["أريد كيلو طماطم من فضلك.", "Quiero un kilo de tomates, por favor."],
+        ["غرفتي صغيرة ولكنها جميلة.", "Mi habitación es pequeña pero bonita."],
+        ["أنا لا أعرف السباحة.", "Yo no sé nadar."],
+        ["هي تكتب رسالة لصديقتها.", "Ella escribe una carta a su amiga."],
+        ["كم عمر أخيك؟", "¿Cuántos años tiene tu hermano?"],
+        ["المحطة بعيدة عن بيتي.", "La estación está lejos de mi casa."],
+        ["نحن نأكل معًا كل جمعة.", "Comemos juntos todos los viernes."],
+        ["أنا ذاهب لأشتري خبزًا.", "Voy a comprar pan."],
+      ]).map(([ar, es]) => ({ ar, words: es.split(" ") }));
+      let scIdx = 0,
+        scSelected = [];
+      function renderScramble() {
+        const item = scrambles[scIdx];
+        document.getElementById("scArabic").textContent = item.ar;
+        document.getElementById("scFeedback").className = "feedback";
+        scSelected = [];
+        document.getElementById("scAnswer").innerHTML = "";
+        let shuffled = shuffle(item.words);
+        while (shuffled.join(" ") === item.words.join(" "))
+          shuffled = shuffle(item.words);
+        const bank = document.getElementById("scBank");
+        bank.innerHTML = "";
+        shuffled.forEach((w) => {
+          const b = document.createElement("button");
+          b.className = "word-chip";
+          b.textContent = w;
+          b.onclick = () => {
+            scSelected.push(w);
+            document.getElementById("scFeedback").className = "feedback";
+            b.remove();
+            const a = document.createElement("button");
+            a.className = "word-chip";
+            a.textContent = w;
+            a.onclick = () => {
+              scSelected = scSelected.filter(
+                (_, idx) =>
+                  !(
+                    idx ===
+                    Array.from(
+                      document.getElementById("scAnswer").children,
+                    ).indexOf(a)
+                  ),
+              );
+              a.remove();
+              document.getElementById("scFeedback").className = "feedback";
+              bank.appendChild(b);
+            };
+            document.getElementById("scAnswer").appendChild(a);
+          };
+          bank.appendChild(b);
+        });
+      }
+      function checkScramble() {
+        const target = scrambles[scIdx].words.join(" ");
+        const guess = scSelected.join(" ");
+        const fb = document.getElementById("scFeedback");
+        if (scSelected.length < scrambles[scIdx].words.length) {
+          fb.textContent = "لسه فيه كلمات ناقصة، كمّل الجملة الأول.";
+          fb.className = "feedback bad";
+        } else if (guess === target) {
+          fb.textContent = "ممتاز! ترتيب صحيح ✅";
+          fb.className = "feedback ok";
+        } else {
+          fb.textContent = "حاول تاني! الترتيب الصحيح ليس مطابقًا بعد.";
+          fb.className = "feedback bad";
+        }
+      }
+      function resetScrambleCurrent() {
+        renderScramble();
+      }
+      function nextScramble() {
+        scIdx = (scIdx + 1) % scrambles.length;
+        renderScramble();
+      }
+      renderScramble();
+
+      // ---------- 3. Reveal ----------
+      const reveals = shuffle([
+        [
+          "🍔",
+          "إزاي تقول: أنا عايز همبورجر من فضلك.",
+          "Quiero una hamburguesa, por favor.",
+        ],
+        ["✈️", "إحنا في المطار.", "Estamos en el aeropuerto."],
+        [
+          "📚",
+          "في الفصل فيه عشرين طالب.",
+          "Hay veinte estudiantes en la clase.",
+        ],
+        ["☕", "مفيش قهوة في المطبخ.", "No hay café en la cocina."],
+        ["🍕", "أنا بحب البيتزا أوي.", "Me gusta mucho la pizza."],
+        ["🏠", "بيتي كبير.", "Mi casa es grande."],
+        ["🐶", "عندي كلب صغير.", "Tengo un perro pequeño."],
+        ["🚗", "عربية أبويا حمرا.", "El coche de mi padre es rojo."],
+        ["⚽", "هم بيلعبوا كورة.", "Ellos juegan al fútbol."],
+        ["🏥", "المستشفى فين؟", "¿Dónde está el hospital?"],
+        ["🌧️", "الدنيا بتمطر النهارده.", "Hoy llueve."],
+        ["☀️", "الجو حر.", "Hace calor."],
+        ["🍎", "أنا باكل تفاحة.", "Como una manzana."],
+        ["🛏️", "أنا عايز أنام.", "Tengo sueño."],
+        ["📱", "رقم تليفونك إيه؟", "¿Cuál es tu número de teléfono?"],
+        ["🎂", "النهارده عيد ميلادي.", "Hoy es mi cumpleaños."],
+        [
+          "⛪",
+          "الكنيسة جنب بيتنا.",
+          "La iglesia está al lado de nuestra casa.",
+        ],
+        ["🐟", "أنا مش بحب السمك.", "No me gusta el pescado."],
+        ["🚌", "بروح الشغل بالأتوبيس.", "Voy al trabajo en autobús."],
+        ["🏖️", "إحنا على البحر.", "Estamos en la playa."],
+        ["👨‍👩‍👧", "دي عيلتي.", "Esta es mi familia."],
+        ["🎸", "أخويا بيعزف جيتار.", "Mi hermano toca la guitarra."],
+        ["🛒", "أمي في السوبر ماركت.", "Mi madre está en el supermercado."],
+        ["💧", "أنا عطشان.", "Tengo sed."],
+        ["🕗", "الساعة تمانية.", "Son las ocho."],
+        ["👩‍🏫", "المدرسة لطيفة.", "La profesora es simpática."],
+        ["🐱", "القطة تحت الكرسي.", "El gato está debajo de la silla."],
+        ["🥶", "أنا بردان.", "Tengo frío."],
+        ["🏊", "هي بتعرف تعوم.", "Ella sabe nadar."],
+        ["💻", "بذاكر على الكمبيوتر.", "Estudio con el ordenador."],
+      ]).map(([emoji, q, a]) => ({
+        emoji,
+        q: q.replace("إزاي تقول: ", ""),
+        a,
+      }));
+      let revIdx = 0;
+      function renderReveal() {
+        const item = reveals[revIdx];
+        document.getElementById("revEmoji").textContent = item.emoji;
+        document.getElementById("revBadge").textContent =
+          `مشهد ${revIdx + 1} من ${reveals.length}`;
+        document.getElementById("revQuestion").style.display = "none";
+        document.getElementById("revAnsBtn").disabled = true;
+        document.getElementById("revQuestion").textContent = item.q;
+        document.getElementById("revAnswer").textContent = item.a;
+        document.getElementById("revAnswer").style.display = "none";
+        const grid = document.getElementById("revGrid");
+        grid.innerHTML = "";
+        for (let i = 1; i <= 9; i++) {
+          const t = document.createElement("div");
+          t.className = "tile";
+          t.textContent = i;
+          t.onclick = () => t.classList.add("open");
+          grid.appendChild(t);
+        }
+      }
+      function showRevealSentence() {
+        document.getElementById("revQuestion").style.display = "block";
+        document.getElementById("revAnsBtn").disabled = false;
+      }
+      function revealAllTiles() {
+        document
+          .querySelectorAll(".tile")
+          .forEach((t) => t.classList.add("open"));
+      }
+      function nextReveal() {
+        revIdx = (revIdx + 1) % reveals.length;
+        renderReveal();
+      }
+      renderReveal();
+
+      // ---------- 4. Listen ----------
+      const listens = shuffle([
+        [
+          "Tengo hambre y quiero comer.",
+          "Tengo frío y quiero comer.",
+          "Tengo hambre y quiero beber.",
+        ],
+        [
+          "¿Cuál es tu número de teléfono?",
+          "¿Cuál es tu nombre?",
+          "¿Dónde está tu teléfono?",
+        ],
+        [
+          "Estudio español porque tengo un examen.",
+          "Estudio inglés porque tengo un examen.",
+          "Estudio español porque tengo tiempo.",
+        ],
+        [
+          "Me llamo Sara y soy de Egipto.",
+          "Me llamo Sara y soy de España.",
+          "Se llama Sara y es de Egipto.",
+        ],
+        [
+          "Hay dos sillas en mi habitación.",
+          "Hay doce sillas en mi habitación.",
+          "Hay dos camas en mi habitación.",
+        ],
+        [
+          "Mi padre tiene cincuenta años.",
+          "Mi padre tiene quince años.",
+          "Mi madre tiene cincuenta años.",
+        ],
+        [
+          "Son las tres y media.",
+          "Son las tres y cuarto.",
+          "Son las trece y media.",
+        ],
+        [
+          "¿Dónde vives ahora?",
+          "¿Dónde vivías antes?",
+          "¿Con quién vives ahora?",
+        ],
+        [
+          "Quiero un vaso de agua.",
+          "Quiero un vaso de leche.",
+          "Quiero una taza de agua.",
+        ],
+        [
+          "El banco está cerca del parque.",
+          "El banco está lejos del parque.",
+          "El barco está cerca del parque.",
+        ],
+        [
+          "Hoy hace mucho frío.",
+          "Hoy hace mucho calor.",
+          "Ayer hizo mucho frío.",
+        ],
+        [
+          "Me gusta leer por la noche.",
+          "Me gusta correr por la noche.",
+          "Me gusta leer por la mañana.",
+        ],
+        [
+          "Somos cuatro en mi familia.",
+          "Somos catorce en mi familia.",
+          "Somos cuatro en mi clase.",
+        ],
+        [
+          "Ella lleva una camisa azul.",
+          "Ella lleva una falda azul.",
+          "Ella lleva una camisa blanca.",
+        ],
+        [
+          "Nos vemos el jueves.",
+          "Nos vemos el jueves que viene.",
+          "Nos vemos el martes.",
+        ],
+        [
+          "¿Cuánto cuesta este libro?",
+          "¿Cuánto cuesta este libre?",
+          "¿Cuántos cuestan estos libros?",
+        ],
+        [
+          "Mi hermano es ingeniero.",
+          "Mi hermano es enfermero.",
+          "Mi hermana es ingeniera.",
+        ],
+        [
+          "Vamos al cine esta tarde.",
+          "Vamos al cine esta noche.",
+          "Voy al cine esta tarde.",
+        ],
+        [
+          "No tengo dinero hoy.",
+          "No tengo dinero ahora.",
+          "Yo tengo dinero hoy.",
+        ],
+        [
+          "La cocina está limpia.",
+          "La comida está lista.",
+          "La cocina está llena.",
+        ],
+        [
+          "Quiero queso, no quiero huevos.",
+          "Quiero huevos, no quiero queso.",
+          "Quiero queso y quiero huevos.",
+        ],
+        [
+          "Él siempre llega temprano.",
+          "Él siempre llega tarde.",
+          "Él nunca llega temprano.",
+        ],
+        [
+          "Tengo dos primos y una tía.",
+          "Tengo dos primas y un tío.",
+          "Tengo doce primos y una tía.",
+        ],
+        [
+          "La farmacia abre a las nueve.",
+          "La farmacia cierra a las nueve.",
+          "La farmacia abre a las diez.",
+        ],
+        [
+          "Necesito un billete para Madrid.",
+          "Necesito un billete para Málaga.",
+          "Necesito dos billetes para Madrid.",
+        ],
+        [
+          "Mi color favorito es el verde.",
+          "Mi color favorito es el negro.",
+          "Mi calor favorito es el verde.",
+        ],
+        [
+          "¿Qué hora es, por favor?",
+          "¿Qué día es, por favor?",
+          "¿Qué hora era, por favor?",
+        ],
+        [
+          "Desayuno pan con mantequilla.",
+          "Desayuno pan con mermelada.",
+          "Ceno pan con mantequilla.",
+        ],
+        [
+          "Estamos muy cansados.",
+          "Estamos muy casados.",
+          "Están muy cansados.",
+        ],
+        [
+          "Hasta mañana, buenas noches.",
+          "Hasta luego, buenas noches.",
+          "Hasta mañana, buenas tardes.",
+        ],
+      ]).map((o) => ({ text: o[0], opts: o }));
+      let lisIdx = 0;
+      function renderListen() {
+        const item = listens[lisIdx];
+        document.getElementById("listenFeedback").className = "feedback";
+        const box = document.getElementById("listenOptions");
+        box.innerHTML = "";
+        shuffle(item.opts).forEach((opt) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn ltr";
+          b.textContent = opt;
+          b.onclick = () => {
+            const fb = document.getElementById("listenFeedback");
+            if (opt === item.text) {
+              b.classList.add("correct");
+              box
+                .querySelectorAll("button")
+                .forEach((x) => (x.disabled = true));
+              fb.textContent = "صح! استماع ممتاز ✅";
+              fb.className = "feedback ok";
+            } else {
+              b.classList.add("incorrect");
+              fb.textContent = "مش دي، اسمعها تاني وحاول!";
+              fb.className = "feedback bad";
+            }
+          };
+          box.appendChild(b);
+        });
+      }
+      function speakCurrent(rate) {
+        if (!("speechSynthesis" in window))
+          return alert("المتصفح لا يدعم النطق الصوتي.");
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(listens[lisIdx].text);
+        u.lang = "es-ES";
+        u.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const esVoice =
+          voices.find((v) => v.lang === "es-ES") ||
+          voices.find((v) => v.lang.startsWith("es"));
+        if (esVoice) u.voice = esVoice;
+        else if (voices.length) {
+          const fb = document.getElementById("listenFeedback");
+          fb.textContent =
+            "مفيش صوت إسباني على الجهاز ده، فالنطق ممكن يطلع غلط.";
+          fb.className = "feedback bad";
+        }
+        window.speechSynthesis.speak(u);
+      }
+      function nextListen() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        lisIdx = (lisIdx + 1) % listens.length;
+        renderListen();
+      }
+      renderListen();
+
+      // ---------- 5. Error Hunt ----------
+      const errors = shuffle([
+        ["Hay *el libro en la mesa.", "un", "بعد hay أداة نكرة"],
+        ["Yo *soy cansado hoy.", "estoy", "الحالة المؤقتة مع estar"],
+        ["Tengo *muy amigos.", "muchos", "قبل الاسم mucho/muchos"],
+        ["¿*Porque estudias español?", "Por qué", "السؤال منفصلة وبعلامة"],
+        ["Yo *soy hambre.", "tengo", "الجوع مع tener"],
+        ["Ella *es veinte años.", "tiene", "السن مع tener"],
+        ["Nosotros *somos en casa.", "estamos", "المكان مع estar"],
+        ["Mi casa es *mucho grande.", "muy", "قبل الصفة muy"],
+        ["La *problema es difícil.", "El", "problema مذكر"],
+        ["Me *gusta los perros.", "gustan", "الجمع مع gustan"],
+        ["Él *está médico.", "es", "المهنة مع ser"],
+        ["La mesa es *blanco.", "blanca", "الصفة تتبع المؤنث"],
+        ["Yo *llamo Juan.", "me llamo", "الفعل llamarse منعكس"],
+        ["*La agua está fría.", "El", "agua تأخذ el"],
+        ["Ellos *vive en Madrid.", "viven", "الفاعل جمع"],
+        ["Tú *habla muy bien.", "hablas", "مع tú ينتهي بـ s"],
+        ["Voy a *el cine.", "al", "a + el = al"],
+        ["El coche *de el profesor es nuevo.", "del", "de + el = del"],
+        ["Los libros son *interesante.", "interesantes", "الصفة جمع"],
+        ["Ellas *está contentas.", "están", "الفاعل جمع"],
+        ["Yo no *sabo nadar.", "sé", "فعل شاذ"],
+        ["Yo *tiene un gato.", "tengo", "تصريف yo"],
+        ["*Está un parque cerca.", "Hay", "وجود شيء غير محدد"],
+        ["Hoy *es mucho calor.", "hace", "الطقس مع hacer"],
+        ["Mi madre *es en la cocina.", "está", "المكان مع estar"],
+        ["Tengo *una hermano.", "un", "hermano مذكر"],
+        ["¿Cuántos *hermanas tienes?", "hermanos", "cuántos مذكر"],
+        ["Nosotras estamos *cansados.", "cansadas", "مؤنث جمع"],
+        ["Me levanto *en las siete.", "a", "الساعة مع a"],
+        ["*Soy veintidós años.", "Tengo", "السن مع tener"],
+      ]).map(([t, fix, why]) => {
+        const words = t.split(" ");
+        const bad = words.find((w) => w.includes("*")).replace("*", "");
+        return {
+          words: words.map((w) => w.replace("*", "")),
+          bad,
+          explain: `الصح: ${fix} (${why})`,
+        };
+      });
+      let errIdx = 0;
+      function renderError() {
+        const item = errors[errIdx];
+        document.getElementById("errFeedback").className = "feedback";
+        const box = document.getElementById("errWords");
+        box.innerHTML = "";
+        item.words.forEach((w) => {
+          const b = document.createElement("button");
+          b.className = "err-word";
+          b.textContent = w;
+          b.onclick = () => {
+            const fb = document.getElementById("errFeedback");
+            if (w === item.bad) {
+              b.classList.add("wrong-hit");
+              fb.textContent = "برافو! اكتشفت الخطأ: " + item.explain;
+              fb.className = "feedback ok";
+            } else {
+              b.classList.add("safe-hit");
+              fb.textContent = "الكلمة دي سليمة، دوّر على كلمة تانية!";
+              fb.className = "feedback bad";
+            }
+          };
+          box.appendChild(b);
+        });
+      }
+      function nextError() {
+        errIdx = (errIdx + 1) % errors.length;
+        renderError();
+      }
+      renderError();
+
+      // ---------- 6. Fill Blanks ----------
+      const allBlanks = shuffle([
+        ["Hola, me _ Omar.", "llamo", "soy", "estoy"],
+        ["Hoy _ cansado.", "estoy", "soy", "tengo"],
+        ["Mi hermana _ veinte años.", "tiene", "es", "está"],
+        ["En mi clase _ diez chicas.", "hay", "están", "son"],
+        ["Yo _ de Egipto.", "soy", "estoy", "tengo"],
+        ["¿Dónde _ el baño?", "está", "es", "hay"],
+        ["Nosotros _ sed.", "tenemos", "somos", "estamos"],
+        ["La sopa está _ caliente.", "muy", "mucho", "muchos"],
+        ["Bebo _ agua.", "mucha", "muy", "mucho"],
+        ["Este regalo es _ mi madre.", "para", "por", "en"],
+        ["Gracias _ venir.", "por", "para", "de"],
+        ["Me _ el chocolate.", "gusta", "gustan", "gusto"],
+        ["Me _ las fresas.", "gustan", "gusta", "gustas"],
+        ["Ellos _ en Alejandría.", "viven", "vive", "vivimos"],
+        ["Tú _ español muy bien.", "hablas", "habla", "hablo"],
+        ["Yo _ pan cada mañana.", "como", "comes", "come"],
+        ["Ella _ una carta.", "escribe", "escribo", "escriben"],
+        ["Voy _ parque.", "al", "a el", "en la"],
+        ["La casa _ Ana es bonita.", "de", "del", "a"],
+        ["Mis padres _ médicos.", "son", "están", "es"],
+        ["La puerta _ abierta.", "está", "es", "hay"],
+        ["¿Cómo _ llamas?", "te", "se", "me"],
+        ["Yo no _ cocinar.", "sé", "soy", "sabe"],
+        ["_ una farmacia aquí.", "Hay", "Está", "Es"],
+        ["Hoy _ mucho sol.", "hace", "es", "está"],
+        ["Tengo _ libros.", "muchos", "muchas", "muy"],
+        ["_ coche es nuevo.", "Mi", "Mis", "Yo"],
+        ["¿_ años tienes?", "Cuántos", "Cuántas", "Cuál"],
+        ["Nosotras somos _.", "altas", "altos", "alta"],
+        ["El examen es _ lunes.", "el", "en", "la"],
+      ]).map(([t, ans, x, y]) => {
+        const [before, after] = t.split("_");
+        return { before, after, ans, opts: [ans, x, y] };
+      });
+      let fillStart = 0,
+        blanks = allBlanks.slice(0, 5);
+      function nextFill() {
+        fillStart = (fillStart + 5) % allBlanks.length;
+        blanks = allBlanks.slice(fillStart, fillStart + 5);
+        renderFill();
+      }
+      function renderFill() {
+        const c = document.getElementById("fillContainer");
+        c.innerHTML = "";
+        blanks.forEach((b, i) => {
+          const div = document.createElement("div");
+          div.className = "dialogue-line";
+          div.innerHTML = `${b.before}<select class="blank-select" id="blk${i}"><option value="">---</option>${shuffle(
+            b.opts,
+          )
+            .map((o) => `<option value="${o}">${o}</option>`)
+            .join("")}</select>${b.after}`;
+          c.appendChild(div);
+        });
+        document.getElementById("fillFeedback").className = "feedback";
+      }
+      function checkFill() {
+        let ok = 0;
+        blanks.forEach((b, i) => {
+          const sel = document.getElementById("blk" + i);
+          const right = sel.value === b.ans;
+          if (right) ok++;
+          sel.classList.toggle("ok", right);
+          sel.classList.toggle("bad", !right && sel.value !== "");
+        });
+        const fb = document.getElementById("fillFeedback");
+        fb.textContent = `جبت ${ok} من ${blanks.length} صحيح!`;
+        fb.className = ok === blanks.length ? "feedback ok" : "feedback bad";
+      }
+      function resetFill() {
+        renderFill();
+      }
+      renderFill();
+
+      // ---------- 7. Quick Exam ----------
+      const exams = shuffle([
+        ["¿____ es tu número de teléfono?", "Cuál", "Qué", "Cuántos"],
+        ["____ hablar español. (أعرف)", "Sé", "Soy", "Hay"],
+        ["Ella ____ de Egipto.", "es", "está", "tiene"],
+        ["Nosotros ____ en el aeropuerto.", "estamos", "somos", "hay"],
+        ["Voy a la tienda ____ comprar pan.", "para", "por", "porque"],
+        ["Tengo ____ amigos.", "muchos", "muy", "mucho"],
+        ["¿De dónde ____ tú?", "eres", "estás", "es"],
+        ["Yo ____ diecinueve años.", "tengo", "soy", "estoy"],
+        ["____ dos gatos en el jardín.", "Hay", "Están", "Son"],
+        ["¿____ vives?", "Dónde", "Quién", "Cuál"],
+        ["¿____ es ese chico?", "Quién", "Dónde", "Cuántos"],
+        ["La manzana es ____.", "roja", "rojo", "rojos"],
+        ["____ chicas son simpáticas.", "Las", "Los", "La"],
+        ["Mi padre ____ en un banco.", "trabaja", "trabajo", "trabajas"],
+        ["Nosotros ____ agua.", "bebemos", "beben", "bebéis"],
+        ["(30) بالإسباني", "treinta", "trece", "tres"],
+        ["(15) بالإسباني", "quince", "cinco", "cincuenta"],
+        ["عكس grande", "pequeño", "alto", "largo"],
+        ["عكس cerca", "lejos", "debajo", "dentro"],
+        ["اليوم اللي بعد martes", "miércoles", "jueves", "lunes"],
+        ["____ tardes, señora.", "Buenas", "Buenos", "Buen"],
+        ["El hijo de mi tío es mi ____.", "primo", "sobrino", "nieto"],
+        ["La madre de mi madre es mi ____.", "abuela", "tía", "suegra"],
+        ["Me duele ____ cabeza.", "la", "mi", "una"],
+        ["¿Qué hora es? ____ la una.", "Es", "Son", "Está"],
+        ["El gato está ____ la mesa.", "debajo de", "debajo", "bajo de"],
+        ["Yo ____ al colegio a pie.", "voy", "va", "vas"],
+        ["¿Te ____ bailar?", "gusta", "gustan", "gustas"],
+        ["Estoy estudiando ____ dos horas. (لمدة)", "por", "para", "porque"],
+        ["Él es más alto ____ yo.", "que", "de", "como"],
+      ]).map(([q, ans, x, y]) => ({ q, ans, opts: [ans, x, y] }));
+      let exIdx = 0,
+        exScore = 0;
+      function renderExam() {
+        const item = exams[exIdx];
+        document.getElementById("exCounter").textContent =
+          `سؤال ${exIdx + 1} من ${exams.length} | النتيجة: ${exScore}`;
+        document.getElementById("exQuestion").textContent = item.q;
+        document.getElementById("exFeedback").className = "feedback";
+        const box = document.getElementById("exOptions");
+        box.innerHTML = "";
+        shuffle(item.opts).forEach((opt) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn ltr";
+          b.textContent = opt;
+          b.onclick = () => {
+            const fb = document.getElementById("exFeedback");
+            box.querySelectorAll("button").forEach((x) => {
+              x.disabled = true;
+              if (x.textContent === item.ans) x.classList.add("correct");
+            });
+            if (opt === item.ans) {
+              exScore++;
+              document.getElementById("exCounter").textContent =
+                `سؤال ${exIdx + 1} من ${exams.length} | النتيجة: ${exScore}`;
+            }
+            if (opt === item.ans) {
+              b.classList.add("correct");
+              fb.textContent = "إجابة صحيحة! ✅";
+              fb.className = "feedback ok";
+            } else {
+              b.classList.add("incorrect");
+              fb.textContent = `خطأ — الإجابة الصحيحة: ${item.ans}`;
+              fb.className = "feedback bad";
+            }
+          };
+          box.appendChild(b);
+        });
+      }
+      function nextExam() {
+        exIdx = (exIdx + 1) % exams.length;
+        if (exIdx === 0) exScore = 0;
+        renderExam();
+      }
+      renderExam();
+    </script>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const rows = (t) =>
+        t
+          .trim()
+          .split("\n")
+          .map((l) => l.split("|"));
+      function deck(list) {
+        let q = [];
+        return () => (q.length ? q : (q = shuffle(list))).pop();
+      }
+      const words = rows(`escuela|مدرسة|alumno, profesor, clase
+hospital|مستشفى|médico, enfermo, enfermera
+playa|شاطئ|mar, arena, verano
+iglesia|كنيسة|domingo, rezar, cruz
+cocina|مطبخ|comida, casa, cocinar
+aeropuerto|مطار|avión, viajar, maleta
+familia|عائلة|padre, madre, hermano
+perro|كلب|animal, gato, casa
+libro|كتاب|leer, página, estudiar
+agua|ماء|beber, sed, botella
+fútbol|كرة القدم|pelota, jugar, gol
+médico|طبيب|hospital, enfermo, salud
+verano|الصيف|calor, sol, playa
+invierno|الشتاء|frío, lluvia, abrigo
+pizza|بيتزا|queso, Italia, comer
+teléfono|تليفون|llamar, número, móvil
+coche|عربية|conducir, calle, rueda
+casa|بيت|vivir, puerta, habitación
+amigo|صاحب|persona, jugar, querer
+desayuno|الفطار|mañana, comer, leche
+café|قهوة|beber, leche, mañana
+reloj|ساعة|hora, tiempo, mano
+cama|سرير|dormir, noche, habitación
+cumpleaños|عيد ميلاد|tarta, años, fiesta
+mercado|سوق|comprar, fruta, dinero
+gato|قطة|animal, perro, leche
+sol|الشمس|calor, día, amarillo
+tren|قطار|estación, viajar, billete
+música|موسيقى|cantar, escuchar, guitarra
+manzana|تفاحة|fruta, roja, comer`),
+        nextW = deck(words),
+        nextQ = deck(
+          rows(`el profesor|Trabajo en una escuela.;Tengo alumnos.;Explico la lección.
+el médico|Trabajo con enfermos.;Llevo ropa blanca.;Estoy en el hospital.
+el gato|Soy un animal.;Bebo leche.;Digo miau.
+el perro|Soy un animal.;Soy muy fiel.;Digo guau.
+el sol|Estoy en el cielo.;Soy amarillo.;Doy calor.
+la luna|Estoy en el cielo.;Soy blanca.;Salgo por la noche.
+el libro|Tengo páginas.;Tengo una historia.;Me lees.
+el teléfono|Soy pequeño.;Tengo números.;Hablas conmigo.
+la nevera|Estoy en la cocina.;Soy muy fría.;Guardo la comida.
+la cama|Estoy en la habitación.;Soy cómoda.;Duermes en mí.
+el avión|Tengo alas.;Estoy en el aeropuerto.;Vuelo.
+el tren|Soy muy largo.;Tengo una estación.;Voy por las vías.
+la playa|Tengo arena.;Estoy al lado del mar.;Vas en verano.
+el banco|Soy un lugar.;Trabajo con dinero.;Tengo cajeros.
+la farmacia|Soy una tienda.;Tengo una cruz verde.;Vendo medicinas.
+el reloj|Tengo números.;Puedo estar en tu mano.;Digo la hora.
+la llave|Soy pequeña.;Soy de metal.;Abro la puerta.
+el paraguas|Me abres.;Me llevas en la mano.;Me usas cuando llueve.
+el pan|Se compra cada día.;Se hace con harina.;Se usa en el bocadillo.
+la leche|Soy blanca.;Soy de la vaca.;Se bebe en el desayuno.
+el plátano|Soy una fruta.;Soy amarillo.;Le gusto al mono.
+la naranja|Soy una fruta.;Soy redonda.;Mi color es mi nombre.
+el pez|Soy un animal.;No hablo.;Vivo en el agua.
+el elefante|Soy gris.;Soy muy grande.;Tengo una trompa.
+el león|Vivo en África.;Soy fuerte.;Soy el rey.
+la abuela|Soy de tu familia.;Soy mayor.;Soy la madre de tu padre.
+el cocinero|Trabajo con comida.;Llevo un gorro blanco.;Cocino en un restaurante.
+la televisión|Estoy en el salón.;Tengo una pantalla.;Ves películas en mí.
+la mochila|Me llevas a la escuela.;Voy en tu espalda.;Guardo tus libros.
+el helado|Soy dulce.;Soy muy frío.;Me comes en verano.`),
+        ),
+        nextZ = deck(
+          rows(`Yo tengo veinte años.|
+Yo soy veinte años.|Yo tengo veinte años.
+Estoy en casa.|
+Soy en casa.|Estoy en casa.
+Me gusta el chocolate.|
+Me gusta las manzanas.|Me gustan las manzanas.
+Hay un gato en la cocina.|
+Hay el gato en la cocina.|Hay un gato en la cocina.
+Ella es muy alta.|
+Ella es mucho alta.|Ella es muy alta.
+Tengo mucha hambre.|
+Tengo muy hambre.|Tengo mucha hambre.
+Vamos al parque.|
+Vamos a el parque.|Vamos al parque.
+La casa es blanca.|
+El casa es blanco.|La casa es blanca.
+Somos de Egipto.|
+Estamos de Egipto.|Somos de Egipto.
+¿Cómo te llamas?|
+¿Cómo se llamas?|¿Cómo te llamas?
+Hoy hace calor.|
+Hoy es calor.|Hoy hace calor.
+Mis padres están cansados.|
+Mis padres está cansado.|Mis padres están cansados.
+El problema es fácil.|
+La problema es fácil.|El problema es fácil.
+Nosotros vivimos en Giza.|
+Nosotros viven en Giza.|Nosotros vivimos en Giza.
+Gracias por todo.|
+Gracias para todo.|Gracias por todo.`),
+        ),
+        nextR = deck(
+          rows(`في المطعم: اطلب أكل ومشروب|quiero, por favor, la cuenta
+في المطار: اسأل على البوابة|¿dónde está?, el billete, gracias
+عند الدكتور: اشرح إنك تعبان|me duele, la cabeza, estoy
+أول يوم في الفصل: عرّف نفسك|me llamo, soy de, tengo
+في السوق: اشتري فاكهة|¿cuánto cuesta?, un kilo, caro
+في الشارع: اسأل على المحطة|perdón, a la derecha, cerca
+في الفندق: احجز أوضة|una habitación, dos noches, por favor
+على التليفون: اعزم صاحبك|¿quieres?, el sábado, vale
+في محل الهدوم: اشتري قميص|la camisa, grande, me gusta
+في الصيدلية: اطلب دوا|necesito, me duele, gracias
+في الكافيه مع صاحب جديد|¿de dónde eres?, café, mucho gusto
+ضاعت شنطتك: بلّغ عنها|mi mochila, es negra, hay
+في محطة القطر: اشتري تذكرة|un billete, ¿a qué hora?, para
+وريهم صورة عيلتك|este es, mi hermano, tiene
+اوصف بيتك لضيف|hay, la cocina, grande
+في المكتبة: استعير كتاب|¿tienes?, el libro, para
+في عيد ميلاد|feliz cumpleaños, el regalo, para ti
+اتأخرت على المدرسة: اعتذر|lo siento, porque, el autobús
+اتكلم عن يومك|me levanto, desayuno, por la noche
+اتكلم عن هواياتك|me gusta, jugar, los sábados
+في النادي: اعمل اشتراك|¿cuánto?, al mes, nadar
+الجو: مذيع نشرة جوية|hace calor, llueve, mañana
+خطط لرحلة مع صاحبك|vamos a, la playa, en verano
+في التاكسي|voy a, a la izquierda, aquí
+انت مرشد سياحي في مصر|las pirámides, muy bonito, hay
+مقابلة شغل|sé, hablar, trabajar
+في السينما|dos entradas, la película, a las
+جارك الجديد خبّط عليك|bienvenido, vivo aquí, ¿quieres?
+طبخة مع ماما|necesitamos, huevos, leche
+نسيت الواجب: كلم صاحبك|la tarea, por favor, mañana`),
+        );
+
+      // ---------- الطلاب والدور ----------
+      let teams = { A: [], B: [] },
+        bags = { A: [], B: [] };
+      function showTeams() {
+        ["A", "B"].forEach(
+          (t) =>
+            ($("list" + t).textContent = `فريق ${t}: ` + teams[t].join("، ")),
+        );
+      }
+      function splitTeams() {
+        const list = shuffle(
+          ($("names").value || "")
+            .split("\n")
+            .map((n) => n.trim())
+            .filter(Boolean),
+        );
+        if (list.length < 2) return alert("اكتب اسمين على الأقل.");
+        teams = {
+          A: list.filter((_, i) => i % 2 === 0),
+          B: list.filter((_, i) => i % 2 === 1),
+        };
+        bags = { A: [], B: [] };
+        $("turnText").textContent = "🎯 اتقسموا! دوس «اختار الدور»";
+        showTeams();
+        try {
+          localStorage.setItem("esTeams", JSON.stringify(teams));
+        } catch (e) {}
+      }
+      function pickTurn() {
+        if (!teams.A.length || !teams.B.length)
+          return alert("قسّم الطلاب الأول من تاب «الطلاب».");
+        const [a, b] = ["A", "B"].map((t) => {
+          if (!bags[t].length) bags[t] = shuffle(teams[t]);
+          return bags[t].pop();
+        });
+        $("turnText").textContent = `🎯 فريق A: ${a}  ⚔️  فريق B: ${b}`;
+      }
+      try {
+        const t = JSON.parse(localStorage.getItem("esTeams"));
+        if (t) {
+          teams = t;
+          $("names").value = [...t.A, ...t.B].join("\n");
+          showTeams();
+        }
+      } catch (e) {}
+
+      function minute() {
+        resetTimer();
+        timeLeft = 60;
+        renderTimer();
+        startTimer();
+      }
+
+      // ---------- تابو ----------
+      let tabu, tabuDone;
+      function nextTabu() {
+        resetTimer();
+        tabu = nextW();
+        tabuDone = false;
+        $("tabuCard").textContent = "الكارت مستخبي. اللي هيوصف بس يبص.";
+      }
+      function showTabu() {
+        $("tabuCard").innerHTML =
+          `<p class="big-text" dir="ltr">${tabu[0]}</p><p dir="ltr" style="color:#ff9e9e">🚫 ${tabu[2]}</p>`;
+        minute();
+      }
+      function winTabu(t) {
+        if (tabuDone) return;
+        tabuDone = true;
+        updateScore(t, 1);
+        resetTimer();
+      }
+
+      // ---------- الميموري ----------
+      let memoTeam = "A",
+        first = null,
+        memoLock = false,
+        memoWait;
+      function newMemo() {
+        clearTimeout(memoWait);
+        first = null;
+        memoLock = false;
+        const cards = shuffle(words)
+          .slice(0, 6)
+          .flatMap((w, id) => [
+            { id, text: w[0] },
+            { id, text: w[1] },
+          ]);
+        const grid = $("memoGrid");
+        grid.innerHTML = "";
+        $("memoTurn").textContent = "الدور على فريق " + memoTeam;
+        shuffle(cards).forEach((c) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn";
+          b.textContent = "❓";
+          b.onclick = () => {
+            if (memoLock || b.textContent !== "❓") return;
+            b.textContent = c.text;
+            if (!first) return (first = { b, id: c.id });
+            if (first.id === c.id) {
+              [b, first.b].forEach((x) => x.classList.add("correct"));
+              updateScore(memoTeam, 1);
+              first = null;
+            } else {
+              memoLock = true;
+              memoWait = setTimeout(() => {
+                b.textContent = first.b.textContent = "❓";
+                first = null;
+                memoLock = false;
+                memoTeam = memoTeam === "A" ? "B" : "A";
+                $("memoTurn").textContent = "الدور على فريق " + memoTeam;
+              }, 1200);
+            }
+          };
+          grid.appendChild(b);
+        });
+      }
+
+      // ---------- مين أنا ----------
+      let who, clue, whoDone;
+      function drawWho() {
+        $("whoPts").textContent = `الإجابة دلوقتي بـ ${4 - clue} نقط`;
+        $("whoClues").innerHTML = who[1]
+          .split(";")
+          .slice(0, clue)
+          .map((c) => `<div class="dialogue-line">${c}</div>`)
+          .join("");
+      }
+      function nextWho() {
+        who = nextQ();
+        clue = 1;
+        whoDone = false;
+        $("whoAns").textContent = "";
+        drawWho();
+      }
+      function moreClue() {
+        if (!whoDone && clue < 3) {
+          clue++;
+          drawWho();
+        }
+      }
+      function showWho() {
+        whoDone = true;
+        $("whoAns").textContent = who[0];
+      }
+      function winWho(t) {
+        if (whoDone) return;
+        updateScore(t, 4 - clue);
+        showWho();
+      }
+
+      // ---------- المزاد ----------
+      let wallet = { A: 100, B: 100 },
+        auc,
+        sold;
+      function showWallets() {
+        $("wallets").textContent = `رصيد A: ${wallet.A} | رصيد B: ${wallet.B}`;
+      }
+      function nextAuc() {
+        auc = nextZ();
+        sold = false;
+        $("aucText").textContent = auc[0];
+        $("aucFb").className = "feedback";
+        showWallets();
+      }
+      function buy(t) {
+        const bid = Number($("bid").value),
+          fb = $("aucFb");
+        if (sold) return;
+        if (!(bid > 0) || bid > wallet[t]) {
+          fb.textContent = "المزايدة مش مظبوطة أو أكبر من الرصيد.";
+          fb.className = "feedback bad";
+          return;
+        }
+        sold = true;
+        wallet[t] -= bid;
+        if (!auc[1]) updateScore(t, 1);
+        fb.textContent = auc[1]
+          ? `خسارة! الصح: ${auc[1]}`
+          : `الجملة صح، نقطة لفريق ${t} ✅`;
+        fb.className = auc[1] ? "feedback bad" : "feedback ok";
+        showWallets();
+      }
+      function resetAuc() {
+        wallet = { A: 100, B: 100 };
+        nextAuc();
+      }
+
+      // ---------- التمثيل ----------
+      function nextRole() {
+        const r = nextR();
+        resetTimer();
+        $("roleText").textContent = r[0];
+        $("roleWords").textContent = r[1];
+      }
+
+      nextTabu();
+      newMemo();
+      nextWho();
+      nextAuc();
+      nextRole();
+    </script>
+  </body>
+</html>
