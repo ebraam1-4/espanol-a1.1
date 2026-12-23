@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>منصة ألعاب الإسباني التفاعلية — A1.1</title>
+    <title>¡Vamos! منصة ألعاب الإسباني — A1.1</title>
     <style>
       :root {
         --bg: #16070a;
@@ -61,9 +61,11 @@
       }
 
       header {
+        position: relative;
+        overflow: hidden;
+        padding-top: 28px !important;
         background: var(--card);
         border: 1px solid var(--card-border);
-        border-top: 4px solid var(--gold);
         backdrop-filter: blur(12px);
         border-radius: 18px;
         padding: 16px 20px;
@@ -74,31 +76,58 @@
         gap: 14px;
       }
 
-      .brand-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 10px;
+        background: linear-gradient(
+          90deg,
+          #aa151b 25%,
+          #f1bf00 25% 75%,
+          #aa151b 75%
+        );
       }
-
-      .spanish-flag {
+      .track {
+        direction: ltr;
         position: relative;
-        width: 54px;
-        height: 36px;
-        flex: 0 0 54px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        border-radius: 6px;
-        overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        display: inline-block;
+        height: 46px;
+        margin: 8px 0;
+        border-bottom: 2px dashed rgba(241, 191, 0, 0.5);
       }
-
-      .spanish-flag img {
-        width: 100%;
-        height: 100%;
-        display: block;
-        object-fit: cover;
+      .car {
+        position: absolute;
+        top: 0;
+        font-size: 34px;
+        transition: left 0.6s ease;
       }
-
+      .finish {
+        position: absolute;
+        right: 0;
+        top: 4px;
+        font-size: 30px;
+      }
+      .xo {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        max-width: 330px;
+        margin: 12px auto;
+        direction: ltr;
+      }
+      .xo button {
+        height: 90px;
+        font-size: 44px;
+        font-weight: 800;
+        background: #3a1418;
+        color: var(--gold);
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .xo button:disabled {
+        cursor: default;
+      }
       .brand h1 {
         margin: 0;
         font-size: 22px;
@@ -119,7 +148,7 @@
 
       .team-box,
       .timer-box {
-        background: rgba(62, 8, 14, 0.72);
+        background: rgba(27, 7, 9, 0.7);
         border: 1px solid var(--card-border);
         border-radius: 12px;
         padding: 8px 12px;
@@ -137,7 +166,7 @@
       }
 
       .mini-btn {
-        background: #5a1018;
+        background: #3a1418;
         color: var(--text);
         border: 1px solid var(--card-border);
         border-radius: 8px;
@@ -146,7 +175,7 @@
         font-weight: 700;
       }
       .mini-btn:hover {
-        background: #7a1720;
+        background: #5a2227;
       }
 
       #timerDisplay {
@@ -179,7 +208,7 @@
         transition: 0.2s;
       }
       .tab-btn:hover {
-        border-color: rgba(241, 191, 0, 0.55);
+        border-color: rgba(241, 191, 0, 0.45);
       }
       .tab-btn.active {
         background: var(--gold);
@@ -217,15 +246,15 @@
       }
       .btn-green {
         background: var(--green);
-        color: #2a0b10;
+        color: #042117;
       }
       .btn-slate {
-        background: #5a1018;
+        background: #5a2227;
         color: var(--text);
       }
       .btn-blue {
         background: var(--blue);
-        color: #2a0b10;
+        color: #fff;
       }
 
       .ltr {
@@ -262,7 +291,7 @@
         max-width: 100%;
       }
       .info-card {
-        background: rgba(62, 8, 14, 0.68);
+        background: rgba(27, 7, 9, 0.65);
         border: 1px solid var(--card-border);
         border-radius: 14px;
         padding: 20px;
@@ -285,7 +314,7 @@
         margin: 0;
       }
       .box-reveal {
-        background: rgba(90, 16, 24, 0.82);
+        background: rgba(58, 20, 24, 0.8);
         border-right: 4px solid var(--gold);
         border-radius: 8px;
         padding: 12px;
@@ -306,14 +335,14 @@
         gap: 10px;
         padding: 12px;
         border-radius: 12px;
-        background: rgba(62, 8, 14, 0.62);
+        background: rgba(27, 7, 9, 0.6);
         border: 1px dashed rgba(255, 255, 255, 0.2);
         direction: ltr;
       }
       .word-chip {
-        background: #5a1018;
+        background: #3a1418;
         color: var(--text);
-        border: 1px solid rgba(241, 191, 0, 0.45);
+        border: 1px solid rgba(241, 191, 0, 0.4);
         padding: 8px 14px;
         border-radius: 10px;
         cursor: pointer;
@@ -335,7 +364,7 @@
         border-radius: 16px;
         overflow: hidden;
         border: 2px solid var(--gold);
-        background: linear-gradient(135deg, #8f1d25, #2a0b10);
+        background: linear-gradient(135deg, #aa151b, #4a0b0f);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -353,8 +382,8 @@
         grid-template-rows: repeat(3, 1fr);
       }
       .tile {
-        background: #5a1018;
-        border: 1px solid #7a1720;
+        background: #3a1418;
+        border: 1px solid #5a2227;
         color: var(--gold);
         font-size: 20px;
         font-weight: 800;
@@ -378,7 +407,7 @@
         margin: 14px 0;
       }
       .err-word {
-        background: #5a1018;
+        background: #3a1418;
         border: 1px solid var(--card-border);
         padding: 10px 14px;
         border-radius: 10px;
@@ -391,7 +420,7 @@
         color: #fff;
       }
       .err-word.safe-hit {
-        background: #7a1720;
+        background: #5a2227;
         opacity: 0.65;
       }
 
@@ -403,7 +432,7 @@
         margin-top: 12px;
       }
       .opt-btn {
-        background: #5a1018;
+        background: #3a1418;
         color: var(--text);
         border: 1px solid var(--card-border);
         border-radius: 10px;
@@ -415,7 +444,7 @@
       }
       .opt-btn.correct {
         background: var(--green);
-        color: #2a0b10;
+        color: #042117;
         border-color: var(--green);
       }
       .opt-btn.incorrect {
@@ -426,7 +455,7 @@
 
       /* Fill blanks */
       .dialogue-line {
-        background: rgba(62, 8, 14, 0.68);
+        background: rgba(27, 7, 9, 0.65);
         border: 1px solid var(--card-border);
         border-radius: 10px;
         padding: 12px 14px;
@@ -437,11 +466,11 @@
       }
       select.blank-select.ok {
         border-color: var(--green);
-        color: #f1bf00;
+        color: #6ee7b7;
       }
       select.blank-select.bad {
         border-color: var(--red);
-        color: #ff9e9e;
+        color: #fca5a5;
       }
       .opt-btn:disabled {
         cursor: default;
@@ -451,7 +480,7 @@
         outline-offset: 2px;
       }
       select.blank-select {
-        background: #5a1018;
+        background: #3a1418;
         color: var(--gold);
         border: 1px solid var(--gold);
         border-radius: 8px;
@@ -478,26 +507,71 @@
         background: rgba(170, 21, 27, 0.25);
         color: #ff9e9e;
       }
-
       .site-footer {
-        padding: 14px 18px;
+        width: 100%;
+        max-width: 1120px;
+        min-height: 68px;
+        margin: 0 auto;
+        padding: 12px 18px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
         text-align: center;
         border: 1px solid var(--card-border);
         border-radius: 18px;
         background: var(--card);
         backdrop-filter: blur(12px);
       }
-
+      .site-footer h4 {
+        flex: 1 1 280px;
+        font-size: 14px;
+        line-height: 1.4;
+      }
       .site-footer a {
         display: inline-block;
-        margin-top: 8px;
+        flex: 0 0 auto;
         color: var(--gold);
         font-weight: 700;
         text-decoration: none;
       }
-
       .site-footer a:hover {
         text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .site-footer {
+          min-height: 92px;
+          padding: 14px 12px;
+          flex-direction: column;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .site-footer h4,
+        .site-footer a {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+      }
+      /* ---- تنسيق ومقاسات ---- */
+      html { -webkit-text-size-adjust: 100%; }
+      body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow-x: hidden; padding: 18px 14px 32px; }
+      .container { width: 100%; flex: 1 0 auto; min-width: 0; }
+      .container > * { min-width: 0; }
+      img, canvas, select, input, textarea { max-width: 100%; }
+      .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .brand h1 { font-size: clamp(18px, 4.2vw, 26px); line-height: 1.35; }
+      .logo-flag { flex: none; width: 78px; height: 52px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gold); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
+      .site-footer { flex: 0 0 auto; width: min(560px, 100%); min-height: 0; margin: 40px auto 0; padding: 16px 22px; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+      .site-footer h4, .site-footer a { flex: 0 0 auto; width: auto; margin: 0; }
+      @media (max-width: 600px) {
+        header { justify-content: center; text-align: center; }
+        .brand { flex-direction: column; gap: 8px; }
+        .top-widgets { justify-content: center; }
+        .logo-flag { width: 96px; height: 64px; }
       }
     </style>
   </head>
@@ -505,17 +579,8 @@
     <div class="container">
       <header>
         <div class="brand">
-          <div class="brand-title">
-            <span
-              class="spanish-flag"
-              role="img"
-              aria-label="علم إسبانيا"
-            >
-              <img src="assets/spain-flag.webp" alt="علم إسبانيا" />
-            </span>
-            <h1>ألعاب الإسباني — A1.1</h1>
-          </div>
-          <p>profesora : Rokaya</p>
+          <img class="logo-flag" alt="علم إسبانيا" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACgCAIAAAC9uXYyAAAwb0lEQVR42u29WZCkyZEe5u4R/5X551X30V19T8890z0LDHYGBJYAucuFgF2SRuMDjZJWDzSaXmh64pP0olfSTHqSyWSSmUSjaJLMhKUR3F3uYhdLAQMsdjCDOXv6mOm7q+vM+/iviHA9ZFZWZlZWdXVPd1f28HdrK5vx+iv+8Pi/8HD38PDAfzu3BCml9MwSEg7+r0xHJKVnmxhSQKf01SFjTArolL6qCjoFdErPOBEO2dCUjkhKXyl8p0OQUgrolFJKAZ1SSimgU0opBXRKKaBTSikFdEoppYBOKaUU0CmllAI6pRTQKaWUAjqllFJAp5RSCuiUUkoBnVIK6JRSSgGdUkopoFNKKQV0SimlgE4pBXRKKaWATimlFNAppZQCOqWUUkCn9NWmtBRYSs82Mfeq2yHiQYDuP5dSShMN6AHIHgjodKhSeqY0NCCmNnRKXzkbGvf5Be6johnTQUtpgqgPVNxxCpPxz+2DaMLUHElpgsjgsFPIZProHtLEhve1rVMlndIEOYVDNrQMQQCzZh7Uu4hdxKfITWniNfQOcLul/GV2qcnMWpvBMB0SEKaATulZ0NDDcWhM/vUKAMDwVUI9Lf3VwTPDngUodW+/Ep8VYMjkQElL61+2VQQehkfXTEd+uBnRb2SkKdw/5HJoT9gAGAA2iADAvWAl9btK/MyLbMa18wii7dfOJIoGpmd07GhoRCH3c/6+zNcdmTlfZggerak9gO5qaO61P9ho9wc/8yLv1w4/pnYmUbRRDQ2ALPdrfpCLh+D3p93gi3lPRGTsy3Av/B5Hl/bvardf3O8qH9ilZ0jkvV3iA/8WHtTOAV3Cw/HHdukwQ3S4Lg1OWEYwEtAcaJgcNMSDL+bh/+e9PUNgBoOjgzvY0b0xbhycow/TpSE+MjAD9vrF2B1S3O3qgR/8mRAZ9/LHdYnHBl75wHb6ssBDd4n3sMzAy3HQv3mYLu1weEibIDMa2TdBRjT84RHTs65wVxlwFy1m4G95p2XsmUSD0453V4yhDnQ5/PBd2m/Zot32e60y9uyHPtHYlRoHLZRJFJn2tNOVC4e/VPcBg0MAIrNvO31hec/0eAAqxonWn9sDGUU7XaKhJgge0CUAMIgjJgcjy/26uPfvD+aPzKTuJxnyABiY9oUa8r7L8SN3qa/kEBCZwAAgAXDfOexN8XEKmvaGSPBRRR5dg3fh9dhFxpFPOe5djKPve3KfYIx+Hdcl84hDxKOvHsm24+53RngE0x15qDcHGGEHO7kIj3FrfacxJjQWka1iBjC2pdkoRmY0wIiAyAjA3Z71nfrBr9XXbY8i8oPiA49R5BGDdb8uPTDOgPx4P0APtftJepgRwIMX3x2/X+5vtDzEMD8uBD6+JBEcGKVeVmGzgR9c6rA0b1/I2MIwJ4CAjDvqGIHNnk4MrnY8+Fs+oN98OJH4wN/zw/kKfPDD/WeeVn8O2aUvPUS4s6vQg63cnQD94Aj37UM8zEQZq7q6Wm3vLDpAzz0wS+Tw+qZrg+04B4QMQnES0VbdUZ4OlCOEYVIABhCAadgzHo/H3jKIPBwo2v3trsiIA6YkD4uMux1G5gfFMIb8STyI/6hdGurP2Ha+XH92m+ria7BLPNzVh+8SAnAPuN3mcDTBH+EB/u6zRQiAiAIFakYrv2BsHWNHCRmxFsQMMQKObD0g8p4Fy+yNGDySa/qlQjXPJv/Jv2IYp3JUHTHsG8B8NJP6yRhnB2F4x0xgBEQgSwCztjM/e2fj3atLiQXnT1Rfe6HUiWuC2WGzE5LGffuJwDysaMaFg5EfyH+MwfRD8Q/RpSfdnyffpeEVUPLe4DU/Heg9Ji+IGZEAwBgG6v6UBoQ2ltH5ME4SoxjAyuaNoE5g2FAIU1ttV2mbMHFNYGPsewpNSxnoavRuChcyStPNaFGMaQ74ZK7AoyRNL9LUNW6QcZ/VdTKJAUAqdhCJCQ0Cs2uMo9htt2j9Hq6tVxItFAHk2pqWDYaODWFc/NV7G+12ohA8zxxflGcW3Lzn6m7EgxLGWGFE2rhAlkEADeM9Cjz8QD/qnzzr/Cf5inHpZRj+RxiJVeGhYk1HbRozaAIgBPRVNB9EKozCMIFE+zrxwLg3b25sV9YWFrKFXBHQlKPaF3eCSjuHTjDr8dkTmWzO1hBvrsf1SnByaXlhdpp1CBBmfAARZvKxYyUux5ZJENTwgO4XBXpq/KdsukyqyCPuNjESS+TxPvjkJ1cSIhCEIW5X3PWN6tZ2s9qJYrPtWDZqv7JV/r0feEsLHqiAEaJMCf8aPrnsMPLXXxPnz2ZAlKWdqLBw7870v//j7eXlQhKvEoSCLNt1lk44SwseeBFRIKG9GzIZ3JYYDJ8ehg8jseuH4sOR8idY5BGTY9wyPunxDWQwTAheEIt72+YXH96Owui1U6Uz52dsF6vK/qMfX//ONxdPTLeMqgvLhVg4tZzb7Cz587GOTKeeVVmt65h0oqi8cMx/8fWpj29s/mffW/JlK9yS69c7Ny/VVm+5b7y+KPPr0u58ucFIIxVPiD8my0MORaGfFUATcgwx+pudwjsfrwYq+t3vnT7pdiRUAZzLNT9hdD2BeiGpqVuftSqfNm6u3/vM5xPfPcaVzjt/+EXzJ/WFKZ49OTP92rSeyQh7VbutfElMUTXjWC8vFDabxf/nR6sfUueb30DPHsrF6CVb7CSEDEdX8NBhnf1suv1tvYeNHE0a/7GLPLodisD4bMah2RBJo6zVu0FtvfOD786dsoQM7PYmNatKdXjFWvzo/a1aK1P5MEy+EF4918lHlRfdFX+h0Gm2rrlb29hRmc9sbV+4m/vNzN1GdAzn5S8A5EmazcDc+kyh+dY3lv74ZzfPPjfrW45rhczpefdJjAmMmhy4X0bSwdkARysHg0Q0bNdqKkrI49nVX4RX3tkIPmmrltiiTf2b51btdutdudiYKWqwXbDbzaltffdXH8lmtGSmSlo4UdZR9tavVq/dalqvnvBr3s//zaoL0kyvL12sPf83pwsZH5Aq7ZKhGCDc2fw8VJpkSk/J9NwDjWEN3d0B7ibF7cmTniBAIyTISmjLsRLO/MmP1uGnzZl6phDMaAu0VbhzqeYueLkkyScxoeyQ8HGmcG9tulNtyna1HkzznEQ2BFksOhxsbdy37/p+x9WxkrXMnevtz9+777zdEBYm0jJIOwl1OMahGRrfFNlHDHEa0N68C+sJRjMAKMTQMlo2cqV4OputXsnMNM6UYsdYKI1tsCrVvddOzZnjjfvOasNWGwjXi65/ZtnUWk7Qtlfiql+vZfSGbKw7W/YivfzKccmthMpS1jKYzMK8Wi3evVLL+zI/3SIRARMAAdBBSnon4SvF1RGRgT217Xjg3wQH7ACERpvUXJFyMg479RrFFaErFqxmeTNjcM67sX4/crLLf/Pr21PczNRzb+ROvnXuixvVO7c6x357Ub1cvJ5JtpaD4ltzoXHuflIOF+hOTpbzhW2bKyIO/EwjcrPkL2daFgYA4sEGBsMY7ZDS0128xX/3X45oGtw9njR5lgYgI6BgIkZJKNCpbLf9JXvLJEHRCl2v1grc6ez5189/fvNGrNmOKWy1fuOt1z//7KPNjXVtIGGxuRVFW/Tm61+/tXqpULTK5VC21NfffKXcCMtR0yxiez6ynrPmXqOZufZLx7QLiYGdRP3e2jXibNBApgeO87BTevLmBgIi7AX0RGpk7uJIAFuAgGAIENlIIU6dXYxs+tWlyrk3Trc67VOlc3FUv33jRjabkbnM9ie3XK2Uze1yI46iqWNTdt5tr9q5WHK03Whs1LYqxbkCtjrrn98r2YXFU0vhVJJ9oXC/c/utv5258Ip0dYuRmQjQ9FJqEZCBehDv/qPhwcMU0EcFaDkGypPlFBKzYCBEieBqAMMNQ0oyA7OgusTW6ysz95bxzruXahvoL85z0ZhtA4Jq3Mq9UAJLXsVKct7PenK13sAIci/mgqRzParb85kkiAMRipLTut+Zcqa2tvlaeT1XU8+/ar20NCXEuoaYBTIZYCYGZEFgIyIYg2AQmQG5dwyQdg58pfbGEQTvmEEgYfyTyQR0N/sTGJDIEsK+c4ttOTO10DDQZKMFaEJgBCMIMENcfP+v6j/9j80g8gyJnM9BpANhe3lPuaKFyhaUCbVXDV0DFQ+0LQwwgJFM7e0kZ3kZtNvNyJJg51tvfSf75sUch5woBVYVrcB0vT4QaOwkyKhE+L5i7gAmhLqXX2po4OBhiumnDWgAkJL6JgfuQBmH7OkjVDbIBthoW0X59Tv+z3/SXF91pqenHcsRBIxBz1zVLmgPRWdpMZObdm8HLeOCO22LkoMl+7N6tYrRC2dXzhRm9HazcqNiWsnyYnHx7GIrD582y9txvHBippgjx4lCEfqLwW//YPrMmYS4BiYWqBETIA2MxL5WxTD2L31qvffX9cWlGWXQcXJEiJwgAGC3HuBO3kxqcTz91ZxwYjU0ADAa/9KH4qd/1m5Wi5qthGt5X07NRt/7e6WZpQpzgozIDrJFlADoxJr69z+L3/lp+4VXFqTrb4Ttu7WaB/aCEVaYAKEKY0vpjOu0yXR8WVUxaHt6KufndRw07/y6/fd/UHzrbwhVa0ktGRtIeqfaUvH+ffeLG0G5Fle3s2EL5pfY85MXX5peOa4EbjAoZtHVzdw9Tp7q6aPQ0HKYi5NjPSMAYf7yx/Wr19T8cimhSFK+1aT1u80LF9TCkpuAZuparyphw8DAwWtnZu5cba3e2ajUau2mUjHVouhuLZqPwcs7FKlZYzdtaQgl4KyUST5qZO+vlbQzY792Dl89Tbq1DsYH1kSaEYQmYAJytlbxRz+sAYLSgbTw85smiSFJ8NTJGVaIIJ6pRPKvLMn9wH7kTjoDGGp96/vzW+HGRqXSiaHguTppvvKN/OkXMwY6zD5oi2yBQnSdMjbu7Mzc88/H73/M2/dxq7ytE53EmEOn0DFOYIlExsJDSWjQNiiAnbwFGRIdtNmaftmw5wegjHQZgVDanAgA4hhw8/Qb86/eKHx2KS5k8mEYewKmFtqvfSOjoCx6p39TPE8coCfK7sMYmqLknXujdOWPNoLYakMrn4lf/Run2Uo0E0PMUPjln8aVOzESaAYygSfvaZIrxvJmo6rJxy2ISQgjLNlmrco2xGcKrm1rQWzbsQCw2XXN7FwuX5RVr/nD92tEJQYyCJYWBa5/83XLt4wWSlH43JvFj2/cW2s1slkwGr7+UsEvooGYuiYzmp0tldR8nhRAT5ZtJLDwq78qN9r5l9+YSaw4SaK8BR9duZnEhYuveAjbbMSVv1Tm3SjDEg0TmJi0IStB9GVzGn0TkYCsYI9QBVLdLsk3/8l/TScX40QJpcAYZilsANkJVYMsUEprgwaFrTBnWtd//b92kmomo9FMX7lUv3a/dvoVX8fSskkSVWqN999T334rKzjZW1EtpaMF9CTGoaUGL6bVWqT8MBIJgEhAMhuyDWBCgARSCMuxCnORbQFHIGKmyOLEakcgcyxcV4kgkiZv0LGhWUhMrB1FBQOdnBWSVqBntQLGdrPcadS2njt/XDkyRN+Ppc2BEUXGSqxDS5UgxFYT0FLkaIOkEKM2zkwxQ8KAGhhY79x5YFId/XS9rV3oTvbVyEI998rcx39S3mzrxCU2lhXplXmx8tws8z0EJCJitJgkoAaORBKKuJqJxYslJ19av7SRCYMMKz/MS+MiMzEYE0sde7alqi2LLILYFZauc3ytvnrtWvXmnVe/+Q1pnHK9Mj3rWdJ2LBIIwiTPn5u+sl7+fFVZwgYwCFxw+KWXjwNuGAaxu/ud0uSYHIPVFI9eT6PChHxm29aQN4KYbU2BXapJP4C26TqO0kBGATFEApsZU8nVt7x2Yrczvq+9hiRjtxLgDoOtwRhAwZGVtG5cvt5abzx38ky5cqO5XcvHbiERF9zTn1fW6rdbjVvr3nJuaaUAxESC2CJIcr4lLALLN1bWGJ0kSUl0HMtCJOaEgSG9THriAD1h+dDKJFbGeuniG+cyv9Emq90IwvLqwsrHEd/zkbtlkbqpHYykScc+W69PuWA1VZWUlstZ38/z5U50G7JRIpkRUBLkBVVu35l1Fmbt0uyZ2fdu/0ytR2eWXuxgrfDSMTk7Y92+k59e0MBGgGJEYwHGZFlnnjtfOPs1EHkkvHv75vNT266zDmBSA3oCAT1xcWgAICSdsOMWcrOvOTRlWeV2bOUyq6Dvs2EGZsOR0BWvzbFryLR1JTCW4jgTW1Mqs1Urb5dkPam/4OVs07S1kCyIhQrjrOVlpXv36mrhxMm33/h+9MlNN4LAsWI2QdD2pgqFmem22VScMCIhECWBDqRVKhTeVHKWtYbtkuX8WoibzLFAImbmdOt7AjAzEliYqHxoYkJDzKAMKiMTLYwhNETcO0KCiNS7/AdjMJARxlFOQZKLraSZXXCbTiiW/balDSSCDSIiMJL4zW99K1cqRUFc+/Dm9Z9+oA01bNhQnUYStOJO7visloKRgRhJIACCZmAFqLRItEyMpYxlGIA19urSpzSJgJ6sfGjk7nH03lUKPFCI3hgGYEC0GDOJJMaGSty5ksmZyA0KJ2yTSYolEQXNEyvTQkSatWE2Bo1h7chQYunE8vHzZ6aVmGU7rDbK1UqNeOnEKctxyxAbKUhQt6IU8eAlFt1ucL/8BHL/hqidwWQcV+g8pSMA9CSAGIUhYZC4B5kEjSFDzBYgkUEEIsGCu3nIiGAZROBsJltrNmKK2DcBhqKAVSsw03infq/NoRbIqMEQGA5A391e/+X779WazQAZHFGynRnpzSwsZrO5vOdvbG8bjYRsQAMgggVEhIJACCQbkZgJwSDq3QtRUvhOlg09IXFoJCNJCTCcuFqRMGh1HJkVeqoVb1ZbUaecbHPszAUWCEDKzBrRYg0gTbFlgjq3jajE9pxN0u20EpDoUTXOt2zWmJDWjIZQE4ZRklSqofL1kuvNzVo32k7HZCPEZuI7jt/RTqhDFxMjHF40PJs0VxXmovvCyzeFYwekZ0kwWqFwMUGbBTOzSK/ynLQox5GrZ2CkBEQCbEuTE6rQrBTjD9Zur/7b6FZjo12rJ61VTq5hk+zmrC3nT1TCW5hHadhYhj3jYaewXYvnT7QI7WZVd9rqbJJxVUFCGFnYcDgStsWl2aVs/URZzMvSOV9V4606d2qVTMu/e+V6y9fScoU0wmTqt4p/9P5NJyiHlU4cBHWkxPxvZFuimDWOnDmNfnbBm+kksgwQE8sU0BMG6AmIQzOwkYQwFVdmL/1i/f33P4gr+WK4ho3a0nT2ZL7QuL55ar60ta2DbXHl4/UodKTwdDeAZwQy2bardU0Qk5CuY7MxCCwB20ZK3ZlrYla7Hdemr72urY6A5taNqr/uzFkWK2wExp7NTB07FpjQYQ/Wpz7/80snn5OoPKdlHSvR1vat+fnZO9evuYXczU/j8v/XXnnTfu13Ft2ZKnMrrdFx5DSc4N91cPrBu6PI7kcAg35lY/bP/ufbl/6iNp9f4LoFBMYJq52K4/lJo2XCEK2psEGaIsVxHnPAhMyNbKv9Qs2eIdcYhNjJiOm5QrxaK24KioLE2JqTjc/u371xzc9aubm5UHlXf/aZbCzO1d2MEyYJK0dOPb+isrY2UcaVq+/92rp5K/JCf0526vUYYqNiFKClnpotysDBtmyuyVufVE69lLPywSRlK/4n6RHS5OVDG0BCZ/O2vvlecgxnsCG3TBjMFGbPvyIpU41z57+1Nk0fqXpSW8ONdapdVzpQhG7ND1rzAVA0GyedlheIki3XOjpuF7JrEpdFfkNmrxZcDrDw81vrV99/4w9+n5cv4K32fFYFQkeLTnO97RivebdML8wICwF1lKvgy+WVpdzKvOVcXCwn0ybz9lYF2lvrq7UaubdPZHjFnf/8avX+zfDsMimjU1RNlA199BoGAZjj+WVnesVT97FR7rzwg7/lf/fbnWImrMaV1fWlE/TqsU0Oy1rnw+aL/+a//zC5UmGZbS2yeNWlXMNw8YvW1FrH++4LyoU46zky416y535VKn40/1xOF8+s3jxXVx/97z958b+azh8rlqNa8cQyzWWMvhdUA8tIxzGoMklsZo573/v91+dn27bdRqv04Z1jHfdrGXF8IepcvvSZuHnp/l/8mDYqs7ns4mJO62aKp0kD9NEvkwigOcof68xehCv3G3GQW3CnsTDflqaDEdn863cu6YXyqRfLjn8zM6M8nxDYgI5ZIUgOLaU8Hc1yXMA6ZU17+24NOXc544QnltvWiZB5Ll+4e3kuX62uv/vXF//RP6w7DAW33UxW6/ezCRyfm07cyAolJ4IoyeS3WdXDmnXpo+2rW1Mnf8uOZUclcTGfA8rVOu5mpXz2d3x/gZM0l2MSrI5J6xAyMGjlbb/wW9mkpEPBUSspBnaxLWxGTzvb78Mf/8vbl38sPJEnFbiAyPmsmvI3rPidpvyTjP9n4RuXqt+8Upn+CVs/Vu4NrxZlo5XSmQVYDu9NwScnj92rPS/Xfdn+/LZodchXIVSniv6J51ciN25jS1sxiKqgCJnQKNeBKz8Pf/S/bG5dztiUYWKDBKC8sG6HW7l5deZvW7FcS63midLQE5MPjUCoI9OZP2v9wT9ffP+XsV5qa+7kUNc1K8ewykFtOdoCUCFopTDRUjtaZUIhKr6X5BBUy9ueSVpeK0uR67qyUsh4M3N+sZott7IinJ5a2zYnNq/DSqMD5ercypmg2TZeeOz08unTxzpJpBvsJtpLtAvCSiSZXPtumC3rXOLmHLssdERWzIF1rPLSPxKvnxPHzrQ1GJMq6MkzOSaAuHdLJFK4dA4zp0rvb8tqJslYVmld3fjTv/Ku35nOykhtgnQZsV2C8kl9/da6kSZ30sdKM2woNRf7EuiLtsRMS+ZaNtzczrWlNBQHIvvZlnt7Pb8i6gFEH/67H8LPCkkUKkcYJDBsWzYCoDaUyLp/1XxLQmDizWDKgLm2de3//cvS2y/L2alVSBbPZ98+s+Sr6zE3ABBZpHiaMEBPTD40AqABgxpsUxQi2Wjd+eiTtZ9+4l65Mw9h2dkonLQ1t5XMO8fE6YXp2631SAYnvz1d/7y99VGldDo7f2z2XvmeChmtOJuEkSp8ep+eP4uREFfvLJmO66o7Atrb9z4Ud9iyXZPoGDTadkwUJ3HeccIN7b0MligBt2bPZW5+ULbr5Vv/+idr7/xq4duvTy0VC3kb4zgBFbssNThJCqdJA/Rk5EMzADAKsimc7tzL3/x3H9Xf+4wqayXLI2k3vMrF7594/W9ZStyMCGM78UwtZxTpmEUZReipyNFkUd1lDRbY0sQq+qJ5v7OcnyltZGLrTjjtR7QQhJk4yZ71i45lhHAD3QIVoBFCul5etjt2iKoV2qGJc+Xzv3/cWPKD/3t9tnzc/eJ+a/VudXZBXmyd+ztcXFlE2dHcTrdUJgrQkxKHVoQJSaHzen3hr/6vrRu/updsL82aYwHIskvyuPv271148c1qZF9FUIlWAbHthIYSN0EGyWxY6YjZEAYoijbPLHHz2trxxpVW8ezWtQKiyevmc2vbp+sdXwi/4lY723TKTyo10lzM59uNWrBc0B7bUVVoR5MGEYF3+7V/eKI5c/b2D636lRtu2Fm539zcqP75++tn3yw+//cWvbn7QO0UT5NmQx99HJqMcFSGeO4v/tWdrZ9omxcDkb+el+L06emLz8+uWN7K5ZguMQVCAxEYQg3ACGQQwepm12sAQ9R00IjQP5Plin6uVfFu3mjY2cDiF1vrr3Wa89GaM0PNWr3oumVDYFl2rSna9fMzi5+tb4XzGUGgCcFCAECItNXyX5g7/d/+ncqVu5s//nnwybarClQJP/7Rdrne+N3/pmC8ZqqjJw3QRx94ItAEMcecNIBZ6hLnLy7NvvXb2RdOhnG0uvbulKktyFAiCTSEBIjMhhkMoAHDPQJgozEMLY5nUc3L7NrdrznNsEK2U0osHeOmKbTxZF4hW/VEkMV+IWGZdb3NSsstek1t8tlcExVo7t7SxAbaQVCZBvmbXzv30oWrf/kzcfVj+UWAW4GOGMAC5t7VWGk2aRrl2DU5pFGiI+1aXNAbTvB3/+k3GmdOrs0fb5i81a4nCSiplTCymw7NQNANphOz3jkBAEgoAHyVkMVSKkvGnhd3ZqJZ7XfudRRj8XQJ70edKNlawHwnMfW2asRTswUEplCbSsfxcyoxRjMAkgEEUFozsNSsI6eKnvv6+RcvUuZa6V/9Dz9cnnfJjg2aFMcToBAH4gq78Q0+ug0XI0ijcBtzF3ijYD7YulK2mkqhbShkQ1Yhjm2g0cxjRmIcumqUGAUjIwhMfMMygemX81Nv5YVbLeQCYZUD3TJr5fxmIPNZ9Cwv47AKt9fX41oH21E+Bg6N40phO0SECIwGBCIwcwDUqTUrHadytXI5yqmlV3PsBtg9s9s7wWJSHzHV0AAAyEIaTFqdi2/P31+Vgel4rAQLhkhbnLAkcpEFM4MBQAPMQAgomHeL//bK2qJkoQCMNMBaIOhYRhYkvuvFRdlYzKHNWVvcU+HlWXRnaK7cPna8FDtCea2MEIAm0GySREoGAM2GBTIiYALEmlUnbBrZ+q3vLbz6RlYlG4SQgnjCAH30cWgE0AxGEIPV/J3vT1eSqUtKs2FDMRsDzIgoQBAgIXcPye63+BALwxoAGXuHAZEBgB3H7TDIXKYZN4UQCrHsMShVymUZsxAItyRAGwQTR5FJNDiM0D3GuFNcd+cY8VvfPu7jNskNRkyLGUweoMffOPs0qbtYC2AGajs5k9MZvZ4QM3OiQRvSiF3jgmHnIh8EAJa9zZg9MRtGZAQmIwAAAQlrrQYHfnRrMytQFb2CLy+uKz/xfGVEu6ZXY13oZFZmIhU6nk2WZCBkg6gZVN9DZDYG2C3WMuKulpFBpFQ7T5INPVDAAI/0yj3jgva7lwMBBhqqFgRFaOQY0G2BtY1SK4gMsWbHsKMB0XhoJDEg9yzXbr+JCRmZSQMAMjEh2C2yTCFrlC6Q5bgu53IU2Ofazrnb4VzLsjI5aUEhX+jE7Pg2C1TGdMMWgtln7WBiybZl16WIADlQTUbeKWUn+nMspQmxoXng55F8mL5vKoAloiEkFdXCxrXI5NrxRti+qZJYWK6JA0PIlBjUxDZzREDd+hi9BQaYmJGREQ2gYIEsGoGpKPYN5rVsg25OZ8OsZTcEUtBxUWlQrh1PO7EHbFlKteyMY2eIhESFDkmI253qbZN1VdxKgu2OVbVsh8Fm1Axm5xoKBkg9wkkB9JFrFwZMAA0wgXE5QRXYlz+7Uo/X0YiQQxTys1r00rKVIWKIyKlni0GwmkFjCIAYmMFgryFkAkDuKk5tK7Aj21N+Pmq0c04OPVvaVnx3Yzos8axoF7OybMR2kJ0q1qCJKtNpNxdmNclEs5LgGp25cvXKp9X1RCiBSdwWcbbz9ZOFqRwB8o4bysyMiMzYt9lTOhKTY3LCHIopJjBoXIHF+/fbQdjQtGGJuzO05UOzWe9sbhpAoUAbbC8v29VKwMCAiAYRgAkHjCg0iMQoWIQxZeaOnbpwMdK67EHu2Kxzs/zSFhXqSgcMdT1dM9ObHai3lvwpjuxEWafPZqWtSAKiW97S5e26jdsZa8uT28VsXavWnTtbTNi10pn79RrTjZWj19AjV6MelVMImoCRLWXiREaZmU9qV0vLnm8oo4WjoC0tiODWrcbKiq1ZUWJen5u9Gm3VhfEsSysPQQMLRAetQID0Y1+BcCQRykpNLC2+MJPz3nnvl9ROzDSBbVHH3o5CK/KtSii0G3FkQRw3TKSkORmcujCbJDe10BVJH65F2elpT9ggI+aElcOgrjfC0+AWZSIVM1g9i613aVCKrqerCRGZWe5jyB5ZSNV0bx8kSKR3u7F8ebOtNZGWHlhoOBCKEkCjnw+sgvzCg2Cx2PzmW8v/x88+XyiRkFmyArYiQBsFkCV1bKFlBwSdrIgLc+vNKA707PmvtT/4OKi3kml/Mwu1oO3nDbAhkXhu3hFi625cE+Xv/BezueWaSiIU2bVo7pN6p15FBzNINpLUJkrIvRNsnQ8WiKI8BkSMwCmOj9RgHSljwDh6W/VT/zyGgBHIsu518v/j/7ld1W9oeq7Smv34C1xrTZO3ouznL69612/duHgOczKIoLVybFYk/ueXtxde0nEjaqwl7rLn+XLzcpJkPPdVa/VuzSu8+O1/8HucNNt3b337Oxfuba2urdVskeciuAVbOEIUZRvbZLn1ctCsR69+t/Tdf+Brvo3GiuPp/+kPo5/fnnMzF+vxyY9uZD+/NxVaK4F3YqO5/MG79y6csWb8EIAxver7SDU0Isp9VfMRfQ/BwEyx5KZ0xPSr9dZLa9tJNpM//hszMZvV2+tBVbkzSzgrpPwQVdM4URjf/s7fP+NnTny8UdGNvNIVFmRYdFh3MOlslqefP3fxwn+uXZWs1hrNu8HMmxf+2R98+qcf3fsP79rluq/jUiHfskwriMqqbWX1N//x1Ns/8Azf7V6lqeOsVXgj0iufbUoHp+YvHCPg++ubnXrNlvzSgm+sj0hUjEprGBw5qHkkH3oQykfmoUtgg6A5aie1bMldnDrVChpbrbvCyS4dX1BWHEIzqVSzom0pFWkm0mjdefv72fnV4rvv8O2NZme7mdhF+eLzJ8+en7sws1rv/Is//0N7WpScSBUyv/jrT4xxXpxb+MY//2f3Ln3auny10qhvNtbAotff9t76HX/xjEr0PYFsjEDkxAStWq3onZs/tRAEdqO9ppJOoVhazpyQJqDme5IZABAprQx91BbHQfnQRxd2YRSJ5yeuKt+trv2R7TqdDmSnzgaVoG4u2QWrXvOs4hYbowUzIShmEUYQrJxx509Nf+N3Vy5/ur2x1Sm8XMgvlLRXOr107oJFlzbv3C5rSuZz9kIW1LHTszoXLywuxWe3zfrqc1P02nMnF4+FrFaNMdQ91wgEgDJnWXS7ceuWnbEjLRUcJ8g3GjftbKNdBd8JPA4FGJUiagIA3b8a+UC7bzC5bSinDYf/lB+CP9TU7iWshlgwSmOVTe6XN6zllXMLGWu7rj64VZOWfu0suaXSrVuJ3Lj61gshQaQEInczSdkAoECirNa2Ms79rc79MtytWx1dsjlnsn6zYqTycsVcbKoWbAremCrp4545NWdRvk1JWwAD085lVt2kDVTofnDdS7L5UydyQYTXrnHUkcfPiNk5vV2Otm+tf/MU5+yGJgOoB6IcqbZ+yjY048Bd3yOu4QhwB8LVg/kSg5nsg9/vMHzgYUD3+BpBMFoJaQmxByJBGdosRJSRwGgn1ZiUkZavwCQMKBjQkAFAZAYQCBawQAQExTLWlteiTBBaUDcxAjFITcjAFHs5cDwjoWUHGhSGFgAoMhkARtkeqFhuCJRAH9jWUGO0EIsAUnNHYxBZrkQ302mjSbTUvY33FNBHB+g9cegdzO1kF9Oo5kYaF+PbTRM6LB965QpG+DtLPSGjFSlhAFGBUU6YMAvJIARqozSTIRsBGTRyt7QkAGtkAEiQDSCDYtQdjzq2AcqRBu1IJAOsFCIBIcQMbNggkBQgmGU3rIO79xwzAxiQYGIyjGgxKeYKMBFqwUrEmjlCSEAYAOqtet2hwzTS8VTsDOZBCPU1NI4o4x3cHl2Fu2HNPazR+/3sP2h2piPv5w3sX+mWej+ZdxKMNEC/+CoCi91kWlR700S7lw3wkcbvU0AjIhLvzYfGMXG7p2hDd/mHBgUPtNO9h+XgRx/gUXRtjJ1gfD+Zdtg62hs7P+q4UEp9gMlxigwOZPI+v3pC/EPD+gniadgNSO2ICTakZUyDDh8jmG4Cfe9KSwBkxtHjnzjGBhiq7PGQ/KEd40Py93ZJDNgJ/dXg4Dwh3pUCDTAC6FHfdy9/V5fTeNA/ET4MmDojQj1p/pMW7aFFZjCMuxDcuZIMkVha4A78semqIAREoN6JTwCArv+Oo3vjqHfWZRrqDe5crnpIfrcGQc+QhaFjB6gP5I90qZ+LPMg/ANPcl3rPb/YpVNe3p2GPCGAeB593Js9+/BGhBkQeFVY/Vv6RiDxWNAY03TxdBmTuphx0AwpG6itLvSuGe3dQdKtLICDtGrM9IO402jeFcbiLTA/H78H0AP4eUUf5w13CPUPADwI0mofPx6dHmcOjc/LxzWE0B6qbx8U/EpHHitbjY5dvuHf3KiGjwT884xru3mMJzMy9i1G7p0+77fUvXunnROIAEHHEKt9jWjxRPu8bOx81PPYD9CNEi3FM46Ph+QfxwQx4DTjekHtc/N73ejT+w4v2VERG7m0qg+GukUwESCBNNYuAEgGIu6eauXufZS+MigaYsVsjAAdj2ICDi9GARnxY/qAOGFxceHCuj/AHNTQMrxsMQ7s1yIjcnZQ7ZQ5w97e9wMiOQTaKWRyYI/3HdiYxYneS70T0+hfd9vnUE4EN9hvrPY87hTuIcSdIMmhCwJ5NAB5nUOL+fNi1+78s3+yxcR8vf6/IB4vGAKZnDPPOmWkAQkQwUkqrPwd20NyLrXZVHiMYAMNAA/uFxATMgAJAjy7uDIBiF4j78Xd/BcBiZ1qP8M04PgIbQIJ+Z0ct8v4YdBfE7gCAGRFtKJY5GH0b/0z3MUbQ2LsLufez59QIgz0nts/v2+Ld9nkgboksdmcXd+9e7tN+daYflk/PCP9LiIwj+1c0eqZwQCfxYPADcaiF4RV/rJGKBwYBH8vzD3fSCQ+XfP/Amwb3FZgfvBH18FsveIhI+n7PPC7+UwjOPpB/WBFGNlYGAI3DgB7dDBlJw9hjSSMM2WEABz3f0997dl5GzYmRV/Aw/wF53Lj/sbLhXR044IpjHrqtfhjNCAcfWMHhYTsUmvfb0hrjJxy87fUl+bjPNtmD+KPbZw/FP1xXRwBteof+d/2+sUOOY/5+z1+M+Up8aPXzUM/juLcP+XqwZx3hg7dMcLT1gdJih3jlITTMmCdxp2TpAwZnv5fj4fbFHiP/KbziS/F7gCaDjL2chN09lr7GGpoePKDKaKA1HIX9UJ5d/6MMKm8cNVGHZuGOzsa97Q96jWOg1FtRBlTGkGjDaO4BdwBYyGC6DuOA1Uem9yTiPtOLB1JJYLxu6C8izGCoW2xh7OcaVFo7hvrIDAMYv3A9UIs/Tf5IUsOj8w98xSCge6tFP9eN9zNZBtfUASW9by3kHStiKN0Cx0N5zEfnXWufH2hzD7xiQOx9M0eGR4nH7mPC+IDkGP2/x/DgwecPNtyx57PCvgft8RC2fWpDD5gcOPTZd21oHrahe/oHmUf1BB0YqR2xHPfzqXBYgz3weXhA+PnQriWM6wofaLIeML14GNNw4Kw9RK9xMgCN+/zqSfMfvqv95KTB2MXelW1P9s9hXO/HYis/4vN46EDC4HbRwbGOh0pJwod9kg/YnH/g0WU+nD3/yPyn8IrHxpcjFnMvHItAQ7jnIXOEHwbQ/PDo5Id6fswr9ss/5XFGwsgE5n1iHXufOSA++OD37mAVGQ5MNRmeX4zPNNqexETi4aGXD8yG/MrXAHoEP/+pU5ppfVgasaF5rPr7atcc3NdW5ic/kThF8+MG9PDADe3ODq52I4kQKaX0jAAaR03HflB2KESWjlxKE0m0Z5Ud2DfBMXsDjAftDKeU0uRo6GFLg0e9/pRSeiYAPXZHcBTjab3jlJ5BQA+ksO1NQEuVdErPmg29v7+XqueUnk1A7+Pxpeo5pWdUQ6eUUgrolFJKAZ1SSimgU0opBXRKKaBTSikFdEoppYBOKaUU0CmllAI6pRTQKaX0TJF8yu/r1xbCL50f0i8WSpPRzq5o/KVyufrH4CZniJ4h0VINndJ/Ghra7FPagnj89N1bJ3JkNjOCGbghjfu1ePdUFB9pau9sNjh02ZrZ0zEzrp29nX/kdg4lGg/Vqx+qD7aPaNw/4ca9koK8R5k9adFoT/W8w4g2Zoj2iGZ2avSNFW2/r3+AaP2njkxDP+wq87hyVg9o5ym8YqLee4SvwKfy3n01NH2JL4TjDmz1aykyPqDHfX6/vNDevpmBpg5TWIN4qED/CPOh2uGxog0oqsPMn7Gi9U8KPR7RHkc7hxTtwV//CYj2BJ3CfuEs4gPLouBBkndl7kuLh664tXcE+5/h4dqB0Uf7Xdq5H+WgpkZEw32GaGJFgy8tGu2YJY8g2iN//V6BDQZAIESJiIbZGDOim7tXKO97rdTeyddVdcO1N3mPzIO6v9sVM9xLxN1r4xlH2xlCBuwadnvb2a27MFC22YxrZ+RLGBwjGg/+x+FE29vO0xdtqJ0HiWYOMUT7ibb79eFLiTYyRA/8at37Ng32dDlJIW3HqdfrQoghA37HKdxreIxdlYaue8WdwjR7PwMDAhjercY0Uqlp5KZZs6cGCO5UI+8uBTRw2c/eK3+63emKvZ+9sTN7H9BOfyj1PovykGi4K914rbaPaAPlG3t1o/e6XA8l2mGGCHaGdGw7/FCidd9F4wq3Pkg03LMOPEC03nluBOpWgQZmJhL/P4kLHwVtsWM9AAAAAElFTkSuQmCC" />
+          <h1 dir="ltr">¡Vamos a hablar español! — A1.1</h1>
         </div>
 
         <div class="top-widgets">
@@ -586,6 +651,12 @@
         </button>
         <button class="tab-btn" onclick="showTab('rolePanel', this)">
           🎭 التمثيل
+        </button>
+        <button class="tab-btn" onclick="showTab('racePanel', this)">
+          🏁 السباق
+        </button>
+        <button class="tab-btn" onclick="showTab('xoPanel', this)">
+          ❌⭕ XO
         </button>
       </nav>
 
@@ -858,17 +929,46 @@
           ><button class="btn btn-gold" onclick="nextRole()">موقف جديد</button>
         </div>
       </section>
-
-      <footer class="site-footer">
-        <h4 style="margin: 0">© 2026 Ebraam Emad All rights reserved</h4>
-        <a
-          href="https://ebraam1-4.github.io/My-portfolio/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Click here to view other projects</a
+      <section id="racePanel" class="panel">
+        <span class="badge"
+          >كل إجابة صح تقدّم عربيتك. أول واحد يوصل 10 يكسب 3 نقط</span
         >
-      </footer>
+        <p class="big-text" id="raceTurn"></p>
+        <div class="track">
+          <span class="car" id="carA">🏎️</span><span class="finish">🏁</span>
+        </div>
+        <div class="track">
+          <span class="car" id="carB" style="filter: hue-rotate(160deg)"
+            >🏎️</span
+          ><span class="finish">🏁</span>
+        </div>
+        <div id="raceQ"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="newRace()">سباق جديد</button>
+        </div>
+      </section>
+      <section id="xoPanel" class="panel">
+        <span class="badge"
+          >فريق A = ❌ وفريق B = ⭕ — جاوب عشان تحجز المربع</span
+        >
+        <p class="big-text" id="xoTurn"></p>
+        <div class="xo" id="xoGrid"></div>
+        <div id="xoQ"></div>
+        <div class="actions" style="margin-top: 14px">
+          <button class="btn btn-gold" onclick="newXO()">لعبة جديدة</button>
+        </div>
+      </section>
     </div>
+
+    <footer class="site-footer">
+      <h4 style="margin: 0">© 2026 Ebraam Emad All rights reserved</h4>
+      <a
+        href="https://ebraam1-4.github.io/My-portfolio/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Click here to view other projects</a
+      >
+    </footer>
 
     <script>
       // ---------- Shared: Tabs, Scores, Timer ----------
@@ -1006,13 +1106,13 @@
       let wheelItems = wheelDeck.splice(0, 8);
       const wheelColors = [
         "#aa151b",
-        "#f1bf00",
-        "#7a1720",
-        "#d4a900",
-        "#8f1d25",
-        "#c39a00",
-        "#5a1018",
-        "#b89b16",
+        "#c77d00",
+        "#c8102e",
+        "#8a1218",
+        "#d35400",
+        "#9c2a00",
+        "#e63946",
+        "#7a0f14",
       ];
       const canvas = document.getElementById("wheel");
       const ctx = canvas.getContext("2d");
@@ -1026,7 +1126,7 @@
           cy = canvas.height / 2,
           r = cx - 8;
         if (wheelItems.length === 0) {
-          ctx.fillStyle = "#5a1018";
+          ctx.fillStyle = "#3a1418";
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.fill();
@@ -1704,6 +1804,36 @@
         ["¿Te ____ bailar?", "gusta", "gustan", "gustas"],
         ["Estoy estudiando ____ dos horas. (لمدة)", "por", "para", "porque"],
         ["Él es más alto ____ yo.", "que", "de", "como"],
+        ["Mi hermana ____ estudiante.", "es", "está", "tiene"],
+        ["¿Cuántos años ____ tu padre?", "tiene", "es", "está"],
+        ["Nosotros ____ de Egipto.", "somos", "estamos", "tenemos"],
+        ["El libro ____ en la mochila.", "está", "es", "hay"],
+        ["En la casa ____ tres habitaciones.", "hay", "están", "son"],
+        ["Yo ____ Pedro.", "me llamo", "me llama", "se llama"],
+        ["¿Cómo ____ llamas?", "te", "me", "se"],
+        ["Ellos ____ mucha sed.", "tienen", "son", "están"],
+        ["La película es ____ interesante.", "muy", "mucho", "muchos"],
+        ["Tengo ____ trabajo hoy.", "mucho", "muy", "muchos"],
+        ["Este café es ____ ti.", "para", "por", "en"],
+        ["Gracias ____ tu ayuda.", "por", "para", "con"],
+        ["Mi madre ____ en la cocina.", "está", "es", "tiene"],
+        ["____ veinte alumnos en la clase.", "Hay", "Están", "Tienen"],
+        ["Los niños ____ contentos.", "están", "es", "hay"],
+        ["Yo ____ de Alejandría.", "soy", "estoy", "tengo"],
+        ["Tú ____ sueño.", "tienes", "eres", "estás"],
+        ["Ella ____ muy guapa hoy.", "está", "tiene", "hay"],
+        ["(20) بالإسباني", "veinte", "doce", "veintiuno"],
+        ["(100) بالإسباني", "cien", "diez", "mil"],
+        ["اليوم اللي قبل viernes", "jueves", "sábado", "lunes"],
+        ["أول يوم في الأسبوع", "lunes", "domingo", "martes"],
+        ["عكس joven", "viejo", "nuevo", "bajo"],
+        ["عكس caliente", "frío", "duro", "lento"],
+        ["La hermana de mi padre es mi ____.", "tía", "prima", "abuela"],
+        ["El padre de mi madre es mi ____.", "abuelo", "tío", "hijo"],
+        ["Voy ____ colegio en autobús.", "al", "a la", "del"],
+        ["Me gustan ____ naranjas.", "las", "los", "el"],
+        ["¿____ cuesta el pan?", "Cuánto", "Cuántos", "Quién"],
+        ["Mi casa está ____ del parque.", "cerca", "cercano", "más"],
       ]).map(([q, ans, x, y]) => ({ q, ans, opts: [ans, x, y] }));
       let exIdx = 0,
         exScore = 0;
@@ -1953,7 +2083,7 @@ Gracias para todo.|Gracias por todo.`),
       }
       function showTabu() {
         $("tabuCard").innerHTML =
-          `<p class="big-text" dir="ltr">${tabu[0]}</p><p dir="ltr" style="color:#ff9e9e">🚫 ${tabu[2]}</p>`;
+          `<p class="big-text" dir="ltr">${tabu[0]}</p><p dir="ltr" style="color:#fca5a5">🚫 ${tabu[2]}</p>`;
         minute();
       }
       function winTabu(t) {
@@ -2091,6 +2221,385 @@ Gracias para todo.|Gracias por todo.`),
       nextWho();
       nextAuc();
       nextRole();
+    </script>
+
+    <script>
+      const nextRace = deck([
+          {
+            q: "¿Cómo ____ usted?",
+            ans: "está",
+            opts: ["está", "es", "tiene"],
+          },
+          {
+            q: "Ellos ____ en Madrid.",
+            ans: "viven",
+            opts: ["viven", "vive", "vivo"],
+          },
+          {
+            q: "Nosotras ____ estudiantes.",
+            ans: "somos",
+            opts: ["somos", "estamos", "tenemos"],
+          },
+          {
+            q: "Yo ____ café por la mañana.",
+            ans: "bebo",
+            opts: ["bebo", "bebes", "bebe"],
+          },
+          {
+            q: "Mi tío ____ cuarenta años.",
+            ans: "tiene",
+            opts: ["tiene", "es", "está"],
+          },
+          {
+            q: "¿Qué ____ en la mochila?",
+            ans: "hay",
+            opts: ["hay", "es", "tiene"],
+          },
+          {
+            q: "(40) بالإسباني",
+            ans: "cuarenta",
+            opts: ["cuarenta", "catorce", "cuatro"],
+          },
+          {
+            q: "(50) بالإسباني",
+            ans: "cincuenta",
+            opts: ["cincuenta", "quince", "cinco"],
+          },
+          {
+            q: "الشهر بعد enero",
+            ans: "febrero",
+            opts: ["febrero", "marzo", "diciembre"],
+          },
+          {
+            q: "فصل الحر",
+            ans: "verano",
+            opts: ["verano", "invierno", "otoño"],
+          },
+          {
+            q: "المطر بالإسباني",
+            ans: "lluvia",
+            opts: ["lluvia", "nieve", "viento"],
+          },
+          {
+            q: "الأخضر بالإسباني",
+            ans: "verde",
+            opts: ["verde", "rojo", "azul"],
+          },
+          {
+            q: "Mi color favorito es el ____. (أزرق)",
+            ans: "azul",
+            opts: ["azul", "amarillo", "negro"],
+          },
+          {
+            q: "¿Dónde ____ mis llaves?",
+            ans: "están",
+            opts: ["están", "son", "hay"],
+          },
+          {
+            q: "Ella no ____ café.",
+            ans: "bebe",
+            opts: ["bebe", "bebo", "beben"],
+          },
+          {
+            q: "Quiero ____ vaso de agua.",
+            ans: "un",
+            opts: ["un", "una", "unos"],
+          },
+          {
+            q: "Tengo dos ____. (أخوات)",
+            ans: "hermanas",
+            opts: ["hermanas", "hermanos", "hermana"],
+          },
+          {
+            q: "Nosotros ____ en la clase.",
+            ans: "estamos",
+            opts: ["estamos", "somos", "tenemos"],
+          },
+          {
+            q: "La casa es ____ grande.",
+            ans: "muy",
+            opts: ["muy", "mucho", "mucha"],
+          },
+          {
+            q: "Trabajo ____ en el hospital.",
+            ans: "mucho",
+            opts: ["mucho", "muy", "muchos"],
+          },
+          {
+            q: "Este regalo es ____ mi amigo.",
+            ans: "para",
+            opts: ["para", "por", "con"],
+          },
+          {
+            q: "Gracias ____ la comida.",
+            ans: "por",
+            opts: ["por", "para", "a"],
+          },
+          {
+            q: "____ te llamas?",
+            ans: "Cómo",
+            opts: ["Cómo", "Dónde", "Cuántos"],
+          },
+          {
+            q: "____ vive tu familia?",
+            ans: "Dónde",
+            opts: ["Dónde", "Quién", "Cuántas"],
+          },
+          {
+            q: "La ____ es de la vaca. (اللبن)",
+            ans: "leche",
+            opts: ["leche", "carne", "sopa"],
+          },
+          {
+            q: "Como pan con ____. (الجبنة)",
+            ans: "queso",
+            opts: ["queso", "pollo", "arroz"],
+          },
+          {
+            q: "Mi hermano es ____. (طويل)",
+            ans: "alto",
+            opts: ["alto", "bajo", "gordo"],
+          },
+          {
+            q: "Mi abuelo es muy ____. (كبير في السن)",
+            ans: "mayor",
+            opts: ["mayor", "joven", "pequeño"],
+          },
+          {
+            q: "Yo ____ español.",
+            ans: "estudio",
+            opts: ["estudio", "estudias", "estudian"],
+          },
+          {
+            q: "Ellas ____ hambre.",
+            ans: "tienen",
+            opts: ["tienen", "son", "están"],
+          },
+        ]),
+        nextXO = deck([
+          {
+            q: "Yo ____ de Egipto.",
+            ans: "soy",
+            opts: ["soy", "estoy", "hay"],
+          },
+          {
+            q: "Mi padre ____ ingeniero.",
+            ans: "es",
+            opts: ["es", "está", "tiene"],
+          },
+          { q: "Estamos ____ el parque.", ans: "en", opts: ["en", "a", "de"] },
+          { q: "Hoy ____ lunes.", ans: "es", opts: ["es", "está", "hay"] },
+          {
+            q: "Ana ____ doce años.",
+            ans: "tiene",
+            opts: ["tiene", "es", "está"],
+          },
+          {
+            q: "Ellos ____ enfermos.",
+            ans: "están",
+            opts: ["están", "son", "hay"],
+          },
+          {
+            q: "¿Cuántos libros ____ en la mesa?",
+            ans: "hay",
+            opts: ["hay", "son", "tienen"],
+          },
+          { q: "Tengo ____ coche rojo.", ans: "un", opts: ["un", "una", "el"] },
+          {
+            q: "Es el cumpleaños ____ mi madre.",
+            ans: "de",
+            opts: ["de", "para", "por"],
+          },
+          { q: "Voy ____ la escuela.", ans: "a", opts: ["a", "en", "por"] },
+          {
+            q: "Estudio ____ aprender español.",
+            ans: "para",
+            opts: ["para", "por", "con"],
+          },
+          { q: "(12) بالإسباني", ans: "doce", opts: ["doce", "dos", "veinte"] },
+          {
+            q: "(70) بالإسباني",
+            ans: "setenta",
+            opts: ["setenta", "siete", "sesenta"],
+          },
+          { q: "(8) بالإسباني", ans: "ocho", opts: ["ocho", "nueve", "seis"] },
+          { q: "الشمس بالإسباني", ans: "sol", opts: ["sol", "luna", "cielo"] },
+          {
+            q: "الأسبوع فيه سبعة ____. (أيام)",
+            ans: "días",
+            opts: ["días", "meses", "años"],
+          },
+          { q: "عكس bueno", ans: "malo", opts: ["malo", "bonito", "largo"] },
+          {
+            q: "عكس abrir",
+            ans: "cerrar",
+            opts: ["cerrar", "romper", "llegar"],
+          },
+          { q: "عكس mucho", ans: "poco", opts: ["poco", "más", "todo"] },
+          {
+            q: "Mi tía es la ____ de mi madre. (أخت)",
+            ans: "hermana",
+            opts: ["hermana", "hija", "prima"],
+          },
+          {
+            q: "Mi hijo es el ____ de mi padre. (حفيد)",
+            ans: "nieto",
+            opts: ["nieto", "sobrino", "primo"],
+          },
+          {
+            q: "Me ____ las películas de acción.",
+            ans: "gustan",
+            opts: ["gustan", "gusta", "gusto"],
+          },
+          {
+            q: "No me ____ el pescado.",
+            ans: "gusta",
+            opts: ["gusta", "gustan", "gustas"],
+          },
+          { q: "¿Te gusta ____ fútbol?", ans: "el", opts: ["el", "la", "un"] },
+          {
+            q: "Yo ____ a las siete.",
+            ans: "me levanto",
+            opts: ["me levanto", "se levanta", "te levantas"],
+          },
+          {
+            q: "Ella ____ la puerta.",
+            ans: "abre",
+            opts: ["abre", "abro", "abren"],
+          },
+          {
+            q: "Ellos ____ muy rápido.",
+            ans: "corren",
+            opts: ["corren", "corre", "corro"],
+          },
+          {
+            q: "Nosotros ____ la tarea.",
+            ans: "hacemos",
+            opts: ["hacemos", "hace", "hacen"],
+          },
+          { q: "Vivo ____ El Cairo.", ans: "en", opts: ["en", "a", "por"] },
+          {
+            q: "Son las cinco ____ cuarto.",
+            ans: "y",
+            opts: ["y", "con", "de"],
+          },
+        ]);
+      // سؤال اختيار من متعدد يُعرض داخل box ثم يرجع النتيجة
+      function ask(box, next, cb) {
+        const q = next();
+        box.innerHTML = "";
+        const t = document.createElement("p");
+        t.className = "big-text ltr";
+        t.textContent = q.q;
+        box.appendChild(t);
+        shuffle(q.opts).forEach((o) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn ltr";
+          b.textContent = o;
+          b.onclick = () => {
+            box.querySelectorAll("button").forEach((x) => {
+              x.disabled = true;
+              if (x.textContent === q.ans) x.classList.add("correct");
+            });
+            if (o !== q.ans) b.classList.add("incorrect");
+            setTimeout(() => cb(o === q.ans), 1100);
+          };
+          box.appendChild(b);
+        });
+      }
+
+      // ---------- السباق ----------
+      const GOAL = 10;
+      let pos, turn, raceOver;
+      function drawRace() {
+        ["A", "B"].forEach(
+          (t) => ($("car" + t).style.left = (pos[t] / GOAL) * 88 + "%"),
+        );
+        $("raceTurn").textContent =
+          `الدور على فريق ${turn} — A: ${pos.A}/${GOAL} | B: ${pos.B}/${GOAL}`;
+      }
+      function raceAsk() {
+        ask($("raceQ"), nextRace, (ok) => {
+          if (ok) pos[turn]++;
+          if (pos[turn] >= GOAL) {
+            raceOver = true;
+            drawRace();
+            $("raceTurn").textContent = `🏆 فريق ${turn} كسب السباق! (+3 نقط)`;
+            updateScore(turn, 3);
+            $("raceQ").innerHTML = "";
+            return;
+          }
+          turn = turn === "A" ? "B" : "A";
+          drawRace();
+          raceAsk();
+        });
+      }
+      function newRace() {
+        pos = { A: 0, B: 0 };
+        turn = "A";
+        raceOver = false;
+        drawRace();
+        raceAsk();
+      }
+
+      // ---------- XO ----------
+      let cells, xoTurn, xoOver, xoBusy;
+      const LINES = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+      function drawXO() {
+        const g = $("xoGrid");
+        g.innerHTML = "";
+        cells.forEach((c, i) => {
+          const b = document.createElement("button");
+          b.textContent = c;
+          b.disabled = !!c || xoOver || xoBusy;
+          b.onclick = () => {
+            xoBusy = true;
+            drawXO();
+            ask($("xoQ"), nextXO, (ok) => {
+              xoBusy = false;
+              $("xoQ").innerHTML = "";
+              if (ok) cells[i] = xoTurn === "A" ? "❌" : "⭕";
+              const win = LINES.find(
+                (l) => cells[l[0]] && l.every((k) => cells[k] === cells[l[0]]),
+              );
+              if (win) {
+                xoOver = true;
+                $("xoTurn").textContent = `🏆 فريق ${xoTurn} كسب! (+2 نقط)`;
+                updateScore(xoTurn, 2);
+              } else if (cells.every(Boolean)) {
+                xoOver = true;
+                $("xoTurn").textContent = "تعادل! 🤝";
+              } else {
+                xoTurn = xoTurn === "A" ? "B" : "A";
+                $("xoTurn").textContent =
+                  `الدور على فريق ${xoTurn} ${xoTurn === "A" ? "❌" : "⭕"}`;
+              }
+              drawXO();
+            });
+          };
+          g.appendChild(b);
+        });
+      }
+      function newXO() {
+        cells = Array(9).fill("");
+        xoTurn = "A";
+        xoOver = false;
+        xoBusy = false;
+        $("xoQ").innerHTML = "";
+        $("xoTurn").textContent = "الدور على فريق A ❌";
+        drawXO();
+      }
+      newRace();
+      newXO();
     </script>
   </body>
 </html>
